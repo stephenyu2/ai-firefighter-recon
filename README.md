@@ -125,6 +125,13 @@ or escalates to the Qwen writeup. Details in [`webapp/README.md`](webapp/README.
 A 90-second walkthrough is on YouTube: [demo video](https://www.youtube.com/watch?v=f_WylvfU87s).
 The narration it follows is in [`webapp/demo_script.md`](webapp/demo_script.md).
 
+### Reproduce the results on your own GPUs
+
+[`docs/runbook.md`](docs/runbook.md) rebuilds everything from public data and public base models on one GPU node
+from any provider (8 x H100 80 GB or 4 x B200): data preparation, training the fire detector and the groundhog-1
+gate, serving every model behind the gateway, the evaluation, and publishing your weights to Hugging Face. The
+numbered scripts are in [`scripts/runbook/`](scripts/runbook/).
+
 ### Run the full pipeline
 
 The rest of this section needs the model servers. To run the Python side:

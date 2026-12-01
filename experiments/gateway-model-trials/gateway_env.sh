@@ -11,4 +11,5 @@ RECON_D3_URL=http://127.0.0.1:4000/recon/d3
 RECON_D3_RTX_URL=http://127.0.0.1:4000/recon/d3-rtx
 RECON_D3_MINI_URL=http://127.0.0.1:4000/recon/d3-mini
 RECON_D3_FLASH_URL=http://127.0.0.1:4000/recon/d3-flash
+RECON_GROUNDHOG_FT_TILES_URL=http://127.0.0.1:4000/recon/groundhog-ft-tiles
 set +a

@@ -1,0 +1,49 @@
+model_name: recon-qwen38-27b-probe-lora
+description: "Qwen3.8-27B with the flames-probe LoRA (training/qwen-probe) merged into its bf16 weights, on one RTX PRO 6000. Same vLLM image, flags and served name as llm-qwen38-27b-bf16; only the weights differ."
+model_metadata:
+  example_model_input:
+    model: Qwen/Qwen3.8-27B
+    messages:
+      - role: user
+        content: "Reply with one word: ready"
+    max_tokens: 8
+    chat_template_kwargs:
+      enable_thinking: false
+  tags:
+    - openai-compatible
+base_image:
+  image: vllm/vllm-openai:v0.31.0
+training_checkpoints:
+  download_folder: /models/training_checkpoints
+  artifact_references:
+    - training_job_id: TRAINING_JOB_ID  # deploy/assemble.py llm-qwen38-27b-probe-lora --training-job <id> fills this in
+      paths:
+        - "rank-0/qwen-probe/final"
+docker_server:
+  start_command: >-
+    vllm serve /models/training_checkpoints/TRAINING_JOB_ID/rank-0/qwen-probe/final
+    --served-model-name Qwen/Qwen3.8-27B
+    --host 0.0.0.0
+    --port 8000
+    --max-model-len 32768
+    --gpu-memory-utilization 0.90
+    --limit-mm-per-prompt '{"image": 6}'
+    --enable-auto-tool-choice
+    --tool-call-parser qwen3_coder
+    --reasoning-parser qwen3
+    --max-logprobs 20
+    --enable-prefix-caching
+    --max-num-seqs 256
+  readiness_endpoint: /health
+  liveness_endpoint: /health
+  predict_endpoint: /v1/chat/completions
+  server_port: 8000
+resources:
+  accelerator: RTX_PRO_6000
+  use_gpu: true
+runtime:
+  predict_concurrency: 32
+  health_checks:
+    startup_threshold_seconds: 1800
+    restart_threshold_seconds: 600
+    stop_traffic_threshold_seconds: 300

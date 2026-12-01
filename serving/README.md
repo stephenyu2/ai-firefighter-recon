@@ -18,7 +18,7 @@ Each `model.py` has a `Model` class with `load()` and `predict(dict) -> dict`. `
 FastAPI app with `POST /predict` and `GET /health`:
 
 ```bash
-pip install fastapi uvicorn torch transformers peft
+pip install fastapi uvicorn torch transformers peft accelerate pillow tifffile numpy   # classifier tested with torch 2.9.1, transformers 5.18.0, peft 0.21.1
 DETECTOR_DIR=path/to/weights python serving/http_server.py fire_classifier --port 8010
 python serving/http_server.py kai --port 8011
 CLEF_PATH=path/to/clef python serving/http_server.py clef --port 8012
@@ -57,6 +57,9 @@ serving/groundhog/serve.sh path/to/groundhog-fire-gate/final           # the fin
   server's defaults refuse that (an 8 MB payload limit, a 512 MiB image budget and a native input upload budget that
   fits about 8 such images), so `serve.sh` raises all three. 16 images is the server's own maximum per request.
 - **GPU.** We measured every groundhog result on one RTX PRO 6000 (96 GB). The weights take 52 GB in BF16.
+- **Options.** `GPUS=2` pins the server to one GPU of a multi-GPU node (the default `all` lets it land on GPU 0),
+  `BIND=127.0.0.1` publishes the unauthenticated port on the local machine only (the default is every interface),
+  `PORT` sets the host port and `DOCKER_NAME` names the container. `scripts/runbook/40_serve.sh` uses all four.
 - **Calling it.** Set `RECON_GROUNDHOG_FT_TILES_URL=http://HOST:8000/v1/systemone` (or route it through the gateway
   as `/recon/groundhog-ft-tiles`), then `python experiments/burn-monitor/run_monitor.py burn groundhog_ft_tiles --view
   tiles16`. In code, `recon_gateway.monitor.BurnMonitor()` uses this gate and view by default. The served name must
@@ -75,6 +78,7 @@ Revisions are the ones we tested.
 | `qwen38-27b-fp8` | `Qwen/Qwen3.8-27B-FP8` (`017b9c7a`) | |
 | `qwen38-27b-int4` | `RedHatAI/Qwen3.8-27B-INT4` (`91bd022d`) | |
 | `qwen38-27b-nvfp4` | `Inferact/Qwen3.8-27B-NVFP4` (`6128240e`) | needs a Blackwell GPU |
+| `qwen38-27b-probe-lora` | `Qwen/Qwen3.8-27B` (`1d4bf0f2`) with the `training/qwen-probe` LoRA merged in (the training job's `final/` folder; not trained yet) | same as `qwen38-27b-bf16`, serving the merged folder |
 | `qwen3vl-4b` | `Qwen/Qwen3-VL-4B-Instruct` (`ebb281ec`) | `--max-model-len 16384 --tool-call-parser hermes`, no reasoning parser |
 
 Common flags for the Qwen3.8 builds (BF16 shown):

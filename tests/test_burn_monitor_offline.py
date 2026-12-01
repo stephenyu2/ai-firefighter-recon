@@ -7,6 +7,7 @@ decision model, the deeper look and the LLM are stubbed.
 import json
 import os
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -146,10 +147,17 @@ def test_no_hosting_names_or_urls_in_the_gateway_source():
     for p in (ROOT / "src" / "recon_gateway").glob("*.py"):
         text = p.read_text().lower()
         assert host not in text and "https://" not in text, p.name
-    for p in list((ROOT / "training" / "groundhog-sft").glob("*")) + list((ROOT / "training" / "d3-sft").glob("*")):
+    for p in [q for d in ("training/groundhog-sft", "training/d3-sft", "training/qwen-probe", "experiments/qwen-probe")
+              for q in (ROOT / d).glob("*")]:
         if p.suffix in (".py", ".sh", ".md"):
             text = p.read_text()
             assert host not in text.lower() and "BT_" not in text, p.name
+    # the provider-neutral runbook must work without deploy/ and the hosting platform's CLI (named there too)
+    cli = re.search(r"(\w+) train push", (ROOT / "deploy" / "README.md").read_text()).group(1).lower()
+    for p in [ROOT / "docs" / "runbook.md", *sorted((ROOT / "scripts" / "runbook").glob("*.sh"))]:
+        text = p.read_text()
+        assert host not in text.lower() and cli not in text.lower() and "BT_" not in text, p.name
+        assert "deploy/" not in text and "\u2014" not in text, p.name
 
 
 # ---------------- monitor (stubbed) ----------------

@@ -135,6 +135,9 @@ because RGB-only small fires are where the gate fails.
 
 ## Run it
 
+On a GPU node of your own, `scripts/runbook/30_groundhog.sh` builds the same job folder and runs it with Docker
+(see [`docs/runbook.md`](../../docs/runbook.md)). By hand:
+
 ```bash
 export RECON_DATA_ROOT=...
 python experiments/burn-monitor/prep_hires.py --width 2560 && python experiments/burn-monitor/prep_hires.py --width 2560 --sycan-only --all-sycan

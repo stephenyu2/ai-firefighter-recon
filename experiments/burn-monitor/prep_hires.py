@@ -34,6 +34,7 @@ HERE = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("RECON_DATA_ROOT", HERE.parents[1] / "data"))
 NADIR = DATA / "flame3_nadir_prepped"
 CV = DATA / "flame3_cv" / "FLAME 3 CV Dataset (Sycan Marsh)"
+RAW_NADIR = DATA / "flame3_nadir" / "Hanna Hammock"  # index.csv's rgb paths are relative to it (prep_florida.py)
 FOV_W, FOV_H = 0.44, 0.469  # as in prep_florida.py
 MIN_MATCH = 0.9
 
@@ -121,7 +122,9 @@ def main(width=1280, sycan_only=False, tests_only=False, all_sycan=False):
         if tests_only:
             idx = idx[idx.uid.isin(florida_tests)]
         with Pool(8) as pool:
-            done = pool.starmap(partial(florida_one, width=width), zip(idx.uid, idx.rgb), chunksize=4)
+            # an older index held absolute paths; joining keeps those unchanged
+            rgbs = [RAW_NADIR / r for r in idx.rgb]
+            done = pool.starmap(partial(florida_one, width=width), zip(idx.uid, rgbs), chunksize=4)
         print(f"florida: {len(done)} frames in {florida_dir(width)}")
     with Pool(8) as pool:
         res = pool.map(partial(sycan_one, width=width), sycan)

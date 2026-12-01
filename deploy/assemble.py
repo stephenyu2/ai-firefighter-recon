@@ -38,20 +38,73 @@ CODE = {
                       ("deploy/training/run_baseten.sh", "run_baseten.sh")],
     "d3-sft": [("training/d3-sft/train_d3.py", "train_d3.py"), ("training/d3-sft/run.sh", "run.sh"),
                ("deploy/training/run_baseten.sh", "run_baseten.sh")],
+    # the trainer reads score_options from the gateway's own tools.py
+    "qwen-probe": [("training/qwen-probe/train_qwen_probe.py", "train_qwen_probe.py"),
+                   ("training/qwen-probe/run.sh", "run.sh"), ("src/recon_gateway/tools.py", "recon_gateway_tools.py"),
+                   ("deploy/training/run_baseten.sh", "run_baseten.sh")],
 }
-TRAINING = ("flame3-lora", "precision", "groundhog-sft", "d3-sft")
-ROW_JOBS = ("groundhog-sft", "d3-sft")  # training jobs that upload the rows from their prepare_rows.py
+TRAINING = ("flame3-lora", "precision", "groundhog-sft", "d3-sft", "qwen-probe")
+ROW_JOBS = ("groundhog-sft", "d3-sft", "qwen-probe")  # training jobs that upload the rows from their prepare_rows.py
+
+
+class _Recorder:
+    """Stands in for the LLM client: records the request tools.decide builds."""
+
+    def __init__(self):
+        self.calls = []
+
+    def chat(self, messages, **kw):
+        self.calls.append((messages, kw))
+        return {"choices": [{"logprobs": {"content": [{"top_logprobs": [{"token": "A", "logprob": 0.0}]}]}}]}
+
+
+class _NoImage:
+    def rgb_b64(self, max_side=None):
+        return ""
+
+
+def check_probe_rows_match_the_deep_look(rows_dir):
+    """qwen-probe rows freeze one deeper-look request (tools.decide, flames_visible) when prepare_rows.py runs. Refuse
+    rows whose system text, question text, request parameters or answer letter no longer match what the deeper look
+    sends today: the observer guidance as system message (cascade.deep_look runs the agent with guidance="decide")."""
+    sys.path.insert(0, str(ROOT / "src"))
+    from recon_gateway import agent, tools
+    from recon_gateway.prompts import WATCH_FOR
+    system = WATCH_FOR if agent.guidance_flags("decide")["decide"] else None
+    rec = _Recorder()
+    tools.decide(rec, _NoImage(), ["flames_visible"], system=system)
+    (messages, params), = rec.calls
+    text = messages[-1]["content"][-1]["text"]
+    _, choices = tools.QUESTION_BANK["flames_visible"]
+    letter = {1: tools.LETTERS[choices.index("yes")], 0: tools.LETTERS[choices.index("no")]}
+    for name in ("train.jsonl", "test.jsonl"):
+        for i, line in enumerate(open(rows_dir / name)):
+            r = json.loads(line)
+            if r.get("question_key") != "flames_visible":
+                sys.exit(f"{name} row {i}: not a qwen-probe flames_visible row; build the rows with training/qwen-probe/prepare_rows.py")
+            if r.get("system") != system or r.get("user_text") != text or r.get("params") != params:
+                sys.exit(f"{name} row {i}: the prompt differs from what the deeper look sends (tools.decide with the "
+                         "observer guidance); rebuild the rows")
+            if r.get("target") != letter.get(r.get("meta", {}).get("y")):
+                sys.exit(f"{name} row {i}: target {r.get('target')!r} does not match label y={r.get('meta', {}).get('y')}")
+            if not (rows_dir / r.get("image", "")).is_file():
+                sys.exit(f"{name} row {i}: image {r.get('image')} is missing")
 
 
 def check_rows_match_the_gate(rows_dir, job=None):
     """Rows freeze the gate's prompt when prepare_rows.py runs. Refuse to build a job from rows whose question or
-    layout sentence no longer matches what recon_gateway.cascade sends today."""
+    layout sentence no longer matches what recon_gateway.cascade sends today. qwen-probe rows are checked against the
+    deeper look's image probe instead (check_probe_rows_match_the_deep_look)."""
     sys.path.insert(0, str(ROOT / "src"))
+    if job == "qwen-probe":
+        return check_probe_rows_match_the_deep_look(rows_dir)
     from recon_gateway import cascade
     qs = cascade.questions()
     for name in ("train.jsonl", "test.jsonl"):
         for i, line in enumerate(open(rows_dir / name)):
             r = json.loads(line)
+            if "question_key" in r:
+                sys.exit(f"{name} row {i}: a qwen-probe row; build {job} rows with training/{job}/prepare_rows.py")
             d3_row = "questions" in r and "question_id" in r
             if job == "d3-sft" and (not d3_row or "<image:" in r.get("state", "")):
                 sys.exit(f"{name} row {i}: not a d3-sft row; build the rows with training/d3-sft/prepare_rows.py")
@@ -119,9 +172,10 @@ def main():
     p.add_argument("name")
     p.add_argument("--detector", help="final_<variant>/ folder served as dinov2_lora (DINOv2-B)")
     p.add_argument("--detector-giant", help="final_<variant>/ folder served as dinov2g_qlora (DINOv2-g)")
-    p.add_argument("--rows", help="output folder of training/<job>/prepare_rows.py (groundhog-sft and d3-sft only)")
+    p.add_argument("--rows", help="output folder of training/<job>/prepare_rows.py (groundhog-sft, d3-sft and "
+                                  "qwen-probe only)")
     p.add_argument("--training-job", help="training job id whose checkpoint a build serves (groundhog-ft-rtx6000, "
-                                          "groundhog-ft-tiles-rtx6000, d3-ft-rtx6000)")
+                                          "groundhog-ft-tiles-rtx6000, d3-ft-rtx6000, llm-qwen38-27b-probe-lora)")
     a = p.parse_args()
     k = kind(a.name)
     src = DEPLOY / ("training" if k in TRAINING else "models") / a.name
