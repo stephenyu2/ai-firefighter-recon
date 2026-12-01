@@ -58,6 +58,7 @@ Results so far:
 | [`experiments/full-burn-benchmark`](experiments/full-burn-benchmark/) | How fast and how accurate is the detector over a whole burn, on which GPU and precision, and on a site it never saw | `report/full_burn_report.html` |
 | [`experiments/gateway-model-trials`](experiments/gateway-model-trials/) | Which LLM build should run the gateway, should a decision model make the fire call, and does an observer guidance prompt help | `report/gateway_model_trials.html` |
 | [`experiments/decision-cascade`](experiments/decision-cascade/) | Can the d3 decision models read the images and make the fire call, and does a cascade (d3 first, Qwen3.8 on low confidence) hold up over a whole burn | `report/decision_cascade_trials.html` |
+| [`experiments/burn-monitor`](experiments/burn-monitor/) | Can the cascade run live over a whole burn (fire call, spread direction, alerts, end-of-burn report), which image view helps, and can a fine-tuned groundhog-1 replace d3 as the gate | `README.md` |
 
 Main findings so far:
 
@@ -69,6 +70,13 @@ Main findings so far:
 - **Decision cascade:** d3 deciding first and handing low-confidence windows to Qwen3.8 ties the best method on the test
   sequences (17 of 20) and called every labeled window of the Florida burn correctly, at 2.2 s per image. Its remaining
   misses are small RGB-only fires that d3 calls "no fire" with high confidence.
+- **Burn monitor (final):** groundhog-1 (4B active parameters, one GPU), fine-tuned on our windows and shown 16 image
+  tiles per window, matches d3 at 1280 x 1024 on held-out data (18 of 20 test sequences) and beats d3 as the cascade
+  first used it (15 of 20). In the full workflow it called every labeled burn window right (123 of 123). The image
+  view did most of the work: the gate models squeeze every image into a fixed token budget, so small fires only show
+  up when each quarter frame gets its own image. Details, limits and how to serve it on any GPU:
+  [`experiments/burn-monitor/README.md`](experiments/burn-monitor/README.md),
+  [`training/groundhog-sft/README.md`](training/groundhog-sft/README.md), [`serving/README.md`](serving/README.md).
 
 ## Repository structure
 
@@ -77,9 +85,9 @@ Main findings so far:
 ├── .github/workflows/ci.yml   # continuous integration (pytest)
 ├── src/recon_gateway/         # the gateway: tools, agent loop, brief schema, policy checks, CLI
 ├── gateway/                   # LiteLLM proxy config, request logging, route checks
-├── serving/                   # model servers (fire classifier, Kai, Clef) and vLLM settings
+├── serving/                   # model servers (fire classifier, Kai, Clef, d3, groundhog) and vLLM settings
 ├── deploy/                    # hosted deployment and training-job configs (see deploy/README.md)
-├── training/                  # detector fine-tuning (LoRA/QLoRA, purged CV) and the precision study
+├── training/                  # detector fine-tuning, the precision study, groundhog-1 and d3 gate fine-tunes
 ├── experiments/               # baselines, full-burn benchmark, gateway model trials (scripts, results, reports)
 ├── examples/briefs/           # sample briefs
 ├── docs/                      # design notes

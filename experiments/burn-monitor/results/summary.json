@@ -1,0 +1,3123 @@
+{
+ "tests_all_20": {
+  "bison": {
+   "complete": true,
+   "n": 20,
+   "right": 14,
+   "fire_recall": "8/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.785,
+   "accepted": 9,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 11,
+   "median_s": 1.741,
+   "small_rgb_right": 1,
+   "small_rgb_confident_errors": 0
+  },
+  "bison@1280": {
+   "complete": true,
+   "n": 20,
+   "right": 14,
+   "fire_recall": "8/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.785,
+   "accepted": 9,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 11,
+   "median_s": 2.678,
+   "small_rgb_right": 1,
+   "small_rgb_confident_errors": 0
+  },
+  "bison@tiles16q60": {
+   "complete": true,
+   "n": 20,
+   "right": 18,
+   "fire_recall": "12/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.928,
+   "accepted": 12,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 8,
+   "median_s": 4.679,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 0
+  },
+  "d3": {
+   "complete": true,
+   "n": 20,
+   "right": 15,
+   "fire_recall": "9/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.822,
+   "accepted": 14,
+   "confident_errors": 3,
+   "confident_errors_with_thermal_check": 3,
+   "escalated": 6,
+   "median_s": 2.346,
+   "small_rgb_right": 2,
+   "small_rgb_confident_errors": 3
+  },
+  "d3@1280": {
+   "complete": true,
+   "n": 20,
+   "right": 18,
+   "fire_recall": "12/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.928,
+   "accepted": 17,
+   "confident_errors": 1,
+   "confident_errors_with_thermal_check": 1,
+   "escalated": 3,
+   "median_s": 8.024,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 1
+  },
+  "d3_ft@1280": {
+   "complete": true,
+   "n": 20,
+   "right": 18,
+   "fire_recall": "12/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.928,
+   "accepted": 20,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 0,
+   "median_s": 7.886,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog": {
+   "complete": true,
+   "n": 20,
+   "right": 12,
+   "fire_recall": "6/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.715,
+   "accepted": 14,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 5,
+   "escalated": 6,
+   "median_s": 1.442,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 5
+  },
+  "groundhog@1280": {
+   "complete": true,
+   "n": 20,
+   "right": 11,
+   "fire_recall": "5/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.678,
+   "accepted": 19,
+   "confident_errors": 8,
+   "confident_errors_with_thermal_check": 7,
+   "escalated": 1,
+   "median_s": 2.281,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 7
+  },
+  "groundhog@tiles16q60": {
+   "complete": true,
+   "n": 20,
+   "right": 17,
+   "fire_recall": "11/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.893,
+   "accepted": 17,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 3,
+   "median_s": 3.684,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_ft": {
+   "complete": true,
+   "n": 20,
+   "right": 12,
+   "fire_recall": "6/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.715,
+   "accepted": 17,
+   "confident_errors": 6,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 3,
+   "median_s": 1.967,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_ft@1280": {
+   "complete": true,
+   "n": 20,
+   "right": 12,
+   "fire_recall": "6/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.715,
+   "accepted": 18,
+   "confident_errors": 7,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 2,
+   "median_s": 2.767,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_ft@tiles16q60": {
+   "complete": true,
+   "n": 20,
+   "right": 17,
+   "fire_recall": "11/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.893,
+   "accepted": 17,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 3,
+   "median_s": 3.642,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_ft_tiles@tiles16q60": {
+   "complete": true,
+   "n": 20,
+   "right": 18,
+   "fire_recall": "12/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.928,
+   "accepted": 20,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 0,
+   "median_s": 8.584,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_self": {
+   "complete": true,
+   "n": 20,
+   "right": 12,
+   "fire_recall": "6/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.715,
+   "accepted": 17,
+   "confident_errors": 6,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 3,
+   "median_s": 1.516,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_self@1280": {
+   "complete": true,
+   "n": 20,
+   "right": 11,
+   "fire_recall": "5/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.678,
+   "accepted": 18,
+   "confident_errors": 7,
+   "confident_errors_with_thermal_check": 7,
+   "escalated": 2,
+   "median_s": 3.176,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 7
+  },
+  "groundhog_self@tiles16q60": {
+   "complete": true,
+   "n": 20,
+   "right": 17,
+   "fire_recall": "11/14",
+   "no_fire_specificity": "6/6",
+   "balanced_accuracy": 0.893,
+   "accepted": 17,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 3,
+   "median_s": 3.49,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  }
+ },
+ "tests_held_out_16": {
+  "bison": {
+   "complete": true,
+   "n": 16,
+   "right": 10,
+   "fire_recall": "6/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.75,
+   "accepted": 7,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 9,
+   "median_s": 1.733,
+   "small_rgb_right": 1,
+   "small_rgb_confident_errors": 0
+  },
+  "bison@1280": {
+   "complete": true,
+   "n": 16,
+   "right": 10,
+   "fire_recall": "6/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.75,
+   "accepted": 7,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 9,
+   "median_s": 2.678,
+   "small_rgb_right": 1,
+   "small_rgb_confident_errors": 0
+  },
+  "bison@tiles16q60": {
+   "complete": true,
+   "n": 16,
+   "right": 14,
+   "fire_recall": "10/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.916,
+   "accepted": 10,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 6,
+   "median_s": 4.679,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 0
+  },
+  "d3": {
+   "complete": true,
+   "n": 16,
+   "right": 11,
+   "fire_recall": "7/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.791,
+   "accepted": 10,
+   "confident_errors": 3,
+   "confident_errors_with_thermal_check": 3,
+   "escalated": 6,
+   "median_s": 2.242,
+   "small_rgb_right": 2,
+   "small_rgb_confident_errors": 3
+  },
+  "d3@1280": {
+   "complete": true,
+   "n": 16,
+   "right": 14,
+   "fire_recall": "10/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.916,
+   "accepted": 13,
+   "confident_errors": 1,
+   "confident_errors_with_thermal_check": 1,
+   "escalated": 3,
+   "median_s": 7.973,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 1
+  },
+  "d3_ft@1280": {
+   "complete": true,
+   "n": 16,
+   "right": 14,
+   "fire_recall": "10/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.916,
+   "accepted": 16,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 0,
+   "median_s": 7.853,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog": {
+   "complete": true,
+   "n": 16,
+   "right": 8,
+   "fire_recall": "4/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.666,
+   "accepted": 10,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 5,
+   "escalated": 6,
+   "median_s": 1.427,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 5
+  },
+  "groundhog@1280": {
+   "complete": true,
+   "n": 16,
+   "right": 7,
+   "fire_recall": "3/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.625,
+   "accepted": 15,
+   "confident_errors": 8,
+   "confident_errors_with_thermal_check": 7,
+   "escalated": 1,
+   "median_s": 2.118,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 7
+  },
+  "groundhog@tiles16q60": {
+   "complete": true,
+   "n": 16,
+   "right": 13,
+   "fire_recall": "9/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.875,
+   "accepted": 13,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 3,
+   "median_s": 3.684,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_ft": {
+   "complete": true,
+   "n": 16,
+   "right": 8,
+   "fire_recall": "4/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.666,
+   "accepted": 13,
+   "confident_errors": 6,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 3,
+   "median_s": 1.967,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_ft@1280": {
+   "complete": true,
+   "n": 16,
+   "right": 8,
+   "fire_recall": "4/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.666,
+   "accepted": 14,
+   "confident_errors": 7,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 2,
+   "median_s": 2.76,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_ft@tiles16q60": {
+   "complete": true,
+   "n": 16,
+   "right": 13,
+   "fire_recall": "9/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.875,
+   "accepted": 13,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 3,
+   "median_s": 3.642,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_ft_tiles@tiles16q60": {
+   "complete": true,
+   "n": 16,
+   "right": 14,
+   "fire_recall": "10/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.916,
+   "accepted": 16,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 0,
+   "median_s": 8.716,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_self": {
+   "complete": true,
+   "n": 16,
+   "right": 8,
+   "fire_recall": "4/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.666,
+   "accepted": 13,
+   "confident_errors": 6,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 3,
+   "median_s": 1.516,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_self@1280": {
+   "complete": true,
+   "n": 16,
+   "right": 7,
+   "fire_recall": "3/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.625,
+   "accepted": 14,
+   "confident_errors": 7,
+   "confident_errors_with_thermal_check": 7,
+   "escalated": 2,
+   "median_s": 2.978,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 7
+  },
+  "groundhog_self@tiles16q60": {
+   "complete": true,
+   "n": 16,
+   "right": 13,
+   "fire_recall": "9/12",
+   "no_fire_specificity": "4/4",
+   "balanced_accuracy": 0.875,
+   "accepted": 13,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 3,
+   "median_s": 3.49,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  }
+ },
+ "tests_held_out_rgb_only": {
+  "bison": {
+   "complete": true,
+   "n": 9,
+   "right": 3,
+   "fire_recall": "1/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.572,
+   "accepted": 1,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 8,
+   "median_s": 1.741,
+   "small_rgb_right": 1,
+   "small_rgb_confident_errors": 0
+  },
+  "bison@1280": {
+   "complete": true,
+   "n": 9,
+   "right": 3,
+   "fire_recall": "1/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.572,
+   "accepted": 1,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 8,
+   "median_s": 2.684,
+   "small_rgb_right": 1,
+   "small_rgb_confident_errors": 0
+  },
+  "bison@tiles16q60": {
+   "complete": true,
+   "n": 9,
+   "right": 7,
+   "fire_recall": "5/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.857,
+   "accepted": 4,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 5,
+   "median_s": 4.236,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 0
+  },
+  "d3": {
+   "complete": true,
+   "n": 9,
+   "right": 4,
+   "fire_recall": "2/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.643,
+   "accepted": 5,
+   "confident_errors": 3,
+   "confident_errors_with_thermal_check": 3,
+   "escalated": 4,
+   "median_s": 2.173,
+   "small_rgb_right": 2,
+   "small_rgb_confident_errors": 3
+  },
+  "d3@1280": {
+   "complete": true,
+   "n": 9,
+   "right": 7,
+   "fire_recall": "5/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.857,
+   "accepted": 7,
+   "confident_errors": 1,
+   "confident_errors_with_thermal_check": 1,
+   "escalated": 2,
+   "median_s": 8.024,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 1
+  },
+  "d3_ft@1280": {
+   "complete": true,
+   "n": 9,
+   "right": 7,
+   "fire_recall": "5/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.857,
+   "accepted": 9,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 0,
+   "median_s": 7.853,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog": {
+   "complete": true,
+   "n": 9,
+   "right": 2,
+   "fire_recall": "0/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.5,
+   "accepted": 7,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 5,
+   "escalated": 2,
+   "median_s": 1.502,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 5
+  },
+  "groundhog@1280": {
+   "complete": true,
+   "n": 9,
+   "right": 2,
+   "fire_recall": "0/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.5,
+   "accepted": 9,
+   "confident_errors": 7,
+   "confident_errors_with_thermal_check": 7,
+   "escalated": 0,
+   "median_s": 2.118,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 7
+  },
+  "groundhog@tiles16q60": {
+   "complete": true,
+   "n": 9,
+   "right": 6,
+   "fire_recall": "4/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.785,
+   "accepted": 8,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 1,
+   "median_s": 4.268,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_ft": {
+   "complete": true,
+   "n": 9,
+   "right": 2,
+   "fire_recall": "0/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.5,
+   "accepted": 8,
+   "confident_errors": 6,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 1,
+   "median_s": 2.019,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_ft@1280": {
+   "complete": true,
+   "n": 9,
+   "right": 2,
+   "fire_recall": "0/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.5,
+   "accepted": 8,
+   "confident_errors": 6,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 1,
+   "median_s": 2.753,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_ft@tiles16q60": {
+   "complete": true,
+   "n": 9,
+   "right": 6,
+   "fire_recall": "4/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.785,
+   "accepted": 8,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 1,
+   "median_s": 3.655,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_ft_tiles@tiles16q60": {
+   "complete": true,
+   "n": 9,
+   "right": 7,
+   "fire_recall": "5/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.857,
+   "accepted": 9,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 0,
+   "median_s": 9.469,
+   "small_rgb_right": 5,
+   "small_rgb_confident_errors": 2
+  },
+  "groundhog_self": {
+   "complete": true,
+   "n": 9,
+   "right": 2,
+   "fire_recall": "0/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.5,
+   "accepted": 8,
+   "confident_errors": 6,
+   "confident_errors_with_thermal_check": 6,
+   "escalated": 1,
+   "median_s": 1.515,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 6
+  },
+  "groundhog_self@1280": {
+   "complete": true,
+   "n": 9,
+   "right": 2,
+   "fire_recall": "0/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.5,
+   "accepted": 9,
+   "confident_errors": 7,
+   "confident_errors_with_thermal_check": 7,
+   "escalated": 0,
+   "median_s": 2.889,
+   "small_rgb_right": 0,
+   "small_rgb_confident_errors": 7
+  },
+  "groundhog_self@tiles16q60": {
+   "complete": true,
+   "n": 9,
+   "right": 6,
+   "fire_recall": "4/7",
+   "no_fire_specificity": "2/2",
+   "balanced_accuracy": 0.785,
+   "accepted": 8,
+   "confident_errors": 2,
+   "confident_errors_with_thermal_check": 2,
+   "escalated": 1,
+   "median_s": 3.599,
+   "small_rgb_right": 4,
+   "small_rgb_confident_errors": 2
+  }
+ },
+ "burn_all": {
+  "bison": {
+   "complete": true,
+   "n": 123,
+   "right": 115,
+   "fire_recall": "93/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.961,
+   "accepted": 87,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 36,
+   "median_s": 1.008,
+   "no_truth_called_fire": "10/47"
+  },
+  "bison@1280": {
+   "complete": true,
+   "n": 123,
+   "right": 114,
+   "fire_recall": "92/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.956,
+   "accepted": 90,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 33,
+   "median_s": 4.377,
+   "no_truth_called_fire": "10/47"
+  },
+  "bison@tiles16q60": {
+   "complete": true,
+   "n": 123,
+   "right": 120,
+   "fire_recall": "98/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.985,
+   "accepted": 85,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 38,
+   "median_s": 2.249,
+   "no_truth_called_fire": "12/47"
+  },
+  "d3": {
+   "complete": true,
+   "n": 123,
+   "right": 116,
+   "fire_recall": "94/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.966,
+   "accepted": 96,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 27,
+   "median_s": 2.069,
+   "no_truth_called_fire": "3/47"
+  },
+  "d3@1280": {
+   "complete": true,
+   "n": 123,
+   "right": 118,
+   "fire_recall": "96/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.975,
+   "accepted": 108,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 15,
+   "median_s": 9.971,
+   "no_truth_called_fire": "3/47"
+  },
+  "d3_ft@1280": {
+   "complete": true,
+   "n": 123,
+   "right": 123,
+   "fire_recall": "101/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 1.0,
+   "accepted": 122,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 1,
+   "median_s": 7.948,
+   "no_truth_called_fire": "32/47"
+  },
+  "groundhog": {
+   "complete": true,
+   "n": 123,
+   "right": 90,
+   "fire_recall": "68/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.837,
+   "accepted": 81,
+   "confident_errors": 12,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 42,
+   "median_s": 0.89,
+   "no_truth_called_fire": "3/47"
+  },
+  "groundhog@1280": {
+   "complete": true,
+   "n": 123,
+   "right": 91,
+   "fire_recall": "69/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.842,
+   "accepted": 88,
+   "confident_errors": 14,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 35,
+   "median_s": 4.258,
+   "no_truth_called_fire": "3/47"
+  },
+  "groundhog@tiles16q60": {
+   "complete": true,
+   "n": 123,
+   "right": 107,
+   "fire_recall": "85/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.921,
+   "accepted": 100,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 23,
+   "median_s": 1.993,
+   "no_truth_called_fire": "5/47"
+  },
+  "groundhog_ft": {
+   "complete": true,
+   "n": 123,
+   "right": 92,
+   "fire_recall": "70/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.847,
+   "accepted": 87,
+   "confident_errors": 13,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 36,
+   "median_s": 1.98,
+   "no_truth_called_fire": "3/47"
+  },
+  "groundhog_ft@1280": {
+   "complete": true,
+   "n": 123,
+   "right": 96,
+   "fire_recall": "74/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.867,
+   "accepted": 91,
+   "confident_errors": 12,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 32,
+   "median_s": 4.854,
+   "no_truth_called_fire": "3/47"
+  },
+  "groundhog_ft@tiles16q60": {
+   "complete": true,
+   "n": 123,
+   "right": 108,
+   "fire_recall": "86/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.925,
+   "accepted": 105,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 18,
+   "median_s": 3.788,
+   "no_truth_called_fire": "6/47"
+  },
+  "groundhog_ft_tiles@tiles16q60": {
+   "complete": true,
+   "n": 123,
+   "right": 118,
+   "fire_recall": "96/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.975,
+   "accepted": 123,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 0,
+   "median_s": 3.643,
+   "no_truth_called_fire": "14/47"
+  },
+  "groundhog_self": {
+   "complete": true,
+   "n": 123,
+   "right": 88,
+   "fire_recall": "66/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.827,
+   "accepted": 84,
+   "confident_errors": 14,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 39,
+   "median_s": 1.518,
+   "no_truth_called_fire": "3/47"
+  },
+  "groundhog_self@1280": {
+   "complete": true,
+   "n": 123,
+   "right": 88,
+   "fire_recall": "66/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.827,
+   "accepted": 89,
+   "confident_errors": 14,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 34,
+   "median_s": 4.96,
+   "no_truth_called_fire": "2/47"
+  },
+  "groundhog_self@tiles16q60": {
+   "complete": true,
+   "n": 123,
+   "right": 105,
+   "fire_recall": "83/101",
+   "no_fire_specificity": "22/22",
+   "balanced_accuracy": 0.911,
+   "accepted": 102,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 21,
+   "median_s": 3.751,
+   "no_truth_called_fire": "5/47"
+  }
+ },
+ "burn_held_out_plot2": {
+  "bison": {
+   "complete": true,
+   "n": 76,
+   "right": 68,
+   "fire_recall": "56/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.938,
+   "accepted": 47,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 29,
+   "median_s": 0.967,
+   "no_truth_called_fire": "4/15"
+  },
+  "bison@1280": {
+   "complete": true,
+   "n": 76,
+   "right": 67,
+   "fire_recall": "55/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.929,
+   "accepted": 50,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 26,
+   "median_s": 4.023,
+   "no_truth_called_fire": "5/15"
+  },
+  "bison@tiles16q60": {
+   "complete": true,
+   "n": 76,
+   "right": 73,
+   "fire_recall": "61/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.976,
+   "accepted": 49,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 27,
+   "median_s": 2.193,
+   "no_truth_called_fire": "6/15"
+  },
+  "d3": {
+   "complete": true,
+   "n": 76,
+   "right": 69,
+   "fire_recall": "57/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.946,
+   "accepted": 52,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 24,
+   "median_s": 2.068,
+   "no_truth_called_fire": "3/15"
+  },
+  "d3@1280": {
+   "complete": true,
+   "n": 76,
+   "right": 71,
+   "fire_recall": "59/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.961,
+   "accepted": 64,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 12,
+   "median_s": 8.996,
+   "no_truth_called_fire": "3/15"
+  },
+  "d3_ft@1280": {
+   "complete": true,
+   "n": 76,
+   "right": 76,
+   "fire_recall": "64/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 1.0,
+   "accepted": 75,
+   "confident_errors": 0,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 1,
+   "median_s": 7.94,
+   "no_truth_called_fire": "15/15"
+  },
+  "groundhog": {
+   "complete": true,
+   "n": 76,
+   "right": 46,
+   "fire_recall": "34/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.766,
+   "accepted": 41,
+   "confident_errors": 12,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 35,
+   "median_s": 0.851,
+   "no_truth_called_fire": "3/15"
+  },
+  "groundhog@1280": {
+   "complete": true,
+   "n": 76,
+   "right": 47,
+   "fire_recall": "35/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.774,
+   "accepted": 47,
+   "confident_errors": 14,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 29,
+   "median_s": 4.569,
+   "no_truth_called_fire": "3/15"
+  },
+  "groundhog@tiles16q60": {
+   "complete": true,
+   "n": 76,
+   "right": 63,
+   "fire_recall": "51/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.899,
+   "accepted": 58,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 18,
+   "median_s": 1.99,
+   "no_truth_called_fire": "4/15"
+  },
+  "groundhog_ft": {
+   "complete": true,
+   "n": 76,
+   "right": 48,
+   "fire_recall": "36/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.781,
+   "accepted": 46,
+   "confident_errors": 13,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 30,
+   "median_s": 1.977,
+   "no_truth_called_fire": "3/15"
+  },
+  "groundhog_ft@1280": {
+   "complete": true,
+   "n": 76,
+   "right": 50,
+   "fire_recall": "38/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.797,
+   "accepted": 50,
+   "confident_errors": 12,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 26,
+   "median_s": 4.725,
+   "no_truth_called_fire": "3/15"
+  },
+  "groundhog_ft@tiles16q60": {
+   "complete": true,
+   "n": 76,
+   "right": 63,
+   "fire_recall": "51/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.899,
+   "accepted": 62,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 14,
+   "median_s": 3.754,
+   "no_truth_called_fire": "5/15"
+  },
+  "groundhog_ft_tiles@tiles16q60": {
+   "complete": true,
+   "n": 76,
+   "right": 71,
+   "fire_recall": "59/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.961,
+   "accepted": 76,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 0,
+   "median_s": 3.963,
+   "no_truth_called_fire": "6/15"
+  },
+  "groundhog_self": {
+   "complete": true,
+   "n": 76,
+   "right": 45,
+   "fire_recall": "33/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.758,
+   "accepted": 44,
+   "confident_errors": 14,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 32,
+   "median_s": 1.487,
+   "no_truth_called_fire": "3/15"
+  },
+  "groundhog_self@1280": {
+   "complete": true,
+   "n": 76,
+   "right": 44,
+   "fire_recall": "32/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.75,
+   "accepted": 48,
+   "confident_errors": 14,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 28,
+   "median_s": 4.695,
+   "no_truth_called_fire": "2/15"
+  },
+  "groundhog_self@tiles16q60": {
+   "complete": true,
+   "n": 76,
+   "right": 60,
+   "fire_recall": "48/64",
+   "no_fire_specificity": "12/12",
+   "balanced_accuracy": 0.875,
+   "accepted": 60,
+   "confident_errors": 5,
+   "confident_errors_with_thermal_check": 0,
+   "escalated": 16,
+   "median_s": 3.745,
+   "no_truth_called_fire": "5/15"
+  }
+ },
+ "burn_held_out_plot2_by_phase": {
+  "preburn": {
+   "bison": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 6,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 5,
+    "median_s": 0.903
+   },
+   "bison@1280": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 6,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 5,
+    "median_s": 8.527
+   },
+   "bison@tiles16q60": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 11,
+    "median_s": 2.262
+   },
+   "d3": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 2.075
+   },
+   "d3@1280": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 10.843
+   },
+   "d3_ft@1280": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 7.94
+   },
+   "groundhog": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 0.8
+   },
+   "groundhog@1280": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 6.607
+   },
+   "groundhog@tiles16q60": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 2.061
+   },
+   "groundhog_ft": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 1.972
+   },
+   "groundhog_ft@1280": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 7.816
+   },
+   "groundhog_ft@tiles16q60": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 3.729
+   },
+   "groundhog_ft_tiles@tiles16q60": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 3.483
+   },
+   "groundhog_self": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 1.473
+   },
+   "groundhog_self@1280": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 5.196
+   },
+   "groundhog_self@tiles16q60": {
+    "complete": true,
+    "n": 11,
+    "right": 11,
+    "fire_recall": null,
+    "no_fire_specificity": "11/11",
+    "balanced_accuracy": null,
+    "accepted": 11,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 3.697
+   }
+  },
+  "duringburn": {
+   "bison": {
+    "complete": true,
+    "n": 65,
+    "right": 57,
+    "fire_recall": "56/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.938,
+    "accepted": 41,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 24,
+    "median_s": 0.984
+   },
+   "bison@1280": {
+    "complete": true,
+    "n": 65,
+    "right": 56,
+    "fire_recall": "55/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.929,
+    "accepted": 44,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 21,
+    "median_s": 3.909
+   },
+   "bison@tiles16q60": {
+    "complete": true,
+    "n": 65,
+    "right": 62,
+    "fire_recall": "61/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.976,
+    "accepted": 49,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 16,
+    "median_s": 2.168
+   },
+   "d3": {
+    "complete": true,
+    "n": 65,
+    "right": 58,
+    "fire_recall": "57/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.946,
+    "accepted": 41,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 24,
+    "median_s": 2.068
+   },
+   "d3@1280": {
+    "complete": true,
+    "n": 65,
+    "right": 60,
+    "fire_recall": "59/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.961,
+    "accepted": 53,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 12,
+    "median_s": 8.927
+   },
+   "d3_ft@1280": {
+    "complete": true,
+    "n": 65,
+    "right": 65,
+    "fire_recall": "64/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 1.0,
+    "accepted": 64,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 1,
+    "median_s": 7.908
+   },
+   "groundhog": {
+    "complete": true,
+    "n": 65,
+    "right": 35,
+    "fire_recall": "34/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.766,
+    "accepted": 30,
+    "confident_errors": 12,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 35,
+    "median_s": 0.843
+   },
+   "groundhog@1280": {
+    "complete": true,
+    "n": 65,
+    "right": 36,
+    "fire_recall": "35/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.774,
+    "accepted": 36,
+    "confident_errors": 14,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 29,
+    "median_s": 4.373
+   },
+   "groundhog@tiles16q60": {
+    "complete": true,
+    "n": 65,
+    "right": 52,
+    "fire_recall": "51/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.899,
+    "accepted": 47,
+    "confident_errors": 5,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 18,
+    "median_s": 1.931
+   },
+   "groundhog_ft": {
+    "complete": true,
+    "n": 65,
+    "right": 37,
+    "fire_recall": "36/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.781,
+    "accepted": 35,
+    "confident_errors": 13,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 30,
+    "median_s": 1.962
+   },
+   "groundhog_ft@1280": {
+    "complete": true,
+    "n": 65,
+    "right": 39,
+    "fire_recall": "38/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.797,
+    "accepted": 39,
+    "confident_errors": 12,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 26,
+    "median_s": 4.685
+   },
+   "groundhog_ft@tiles16q60": {
+    "complete": true,
+    "n": 65,
+    "right": 52,
+    "fire_recall": "51/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.899,
+    "accepted": 51,
+    "confident_errors": 5,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 14,
+    "median_s": 3.714
+   },
+   "groundhog_ft_tiles@tiles16q60": {
+    "complete": true,
+    "n": 65,
+    "right": 60,
+    "fire_recall": "59/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.961,
+    "accepted": 65,
+    "confident_errors": 5,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 4.294
+   },
+   "groundhog_self": {
+    "complete": true,
+    "n": 65,
+    "right": 34,
+    "fire_recall": "33/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.758,
+    "accepted": 33,
+    "confident_errors": 14,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 32,
+    "median_s": 1.485
+   },
+   "groundhog_self@1280": {
+    "complete": true,
+    "n": 65,
+    "right": 33,
+    "fire_recall": "32/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.75,
+    "accepted": 37,
+    "confident_errors": 14,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 28,
+    "median_s": 4.568
+   },
+   "groundhog_self@tiles16q60": {
+    "complete": true,
+    "n": 65,
+    "right": 49,
+    "fire_recall": "48/64",
+    "no_fire_specificity": "1/1",
+    "balanced_accuracy": 0.875,
+    "accepted": 49,
+    "confident_errors": 5,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 16,
+    "median_s": 3.674
+   }
+  },
+  "postburn": {
+   "bison": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 0.975,
+    "no_truth_called_fire": "4/15"
+   },
+   "bison@1280": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 4.836,
+    "no_truth_called_fire": "5/15"
+   },
+   "bison@tiles16q60": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 2.409,
+    "no_truth_called_fire": "6/15"
+   },
+   "d3": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 2.066,
+    "no_truth_called_fire": "3/15"
+   },
+   "d3@1280": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 8.559,
+    "no_truth_called_fire": "3/15"
+   },
+   "d3_ft@1280": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 8.126,
+    "no_truth_called_fire": "15/15"
+   },
+   "groundhog": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 0.903,
+    "no_truth_called_fire": "3/15"
+   },
+   "groundhog@1280": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 4.353,
+    "no_truth_called_fire": "3/15"
+   },
+   "groundhog@tiles16q60": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 2.141,
+    "no_truth_called_fire": "4/15"
+   },
+   "groundhog_ft": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 2.07,
+    "no_truth_called_fire": "3/15"
+   },
+   "groundhog_ft@1280": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 4.67,
+    "no_truth_called_fire": "3/15"
+   },
+   "groundhog_ft@tiles16q60": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 6.502,
+    "no_truth_called_fire": "5/15"
+   },
+   "groundhog_ft_tiles@tiles16q60": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 4.0,
+    "no_truth_called_fire": "6/15"
+   },
+   "groundhog_self": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 1.531,
+    "no_truth_called_fire": "3/15"
+   },
+   "groundhog_self@1280": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 4.728,
+    "no_truth_called_fire": "2/15"
+   },
+   "groundhog_self@tiles16q60": {
+    "complete": true,
+    "n": 0,
+    "right": 0,
+    "fire_recall": null,
+    "no_fire_specificity": null,
+    "balanced_accuracy": null,
+    "accepted": 0,
+    "confident_errors": 0,
+    "confident_errors_with_thermal_check": 0,
+    "escalated": 0,
+    "median_s": 6.045,
+    "no_truth_called_fire": "5/15"
+   }
+  }
+ },
+ "monitor:burn-groundhog_ft_tiles-tiles16": {
+  "windows": 170,
+  "scored": 123,
+  "right": 123,
+  "fire_recall": "101/101",
+  "no_fire_specificity": "22/22",
+  "no_truth_called_fire": "14/47",
+  "decided_by": {
+   "decision model": 155,
+   "deep look": 15
+  },
+  "deep_looks": {
+   "rule": 15,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "continue": 55,
+   "track_spread": 112,
+   "alert": 3
+  },
+  "tool_calls": {
+   "decide by qwen planner": 45,
+   "deep_look by rule": 15,
+   "finish by qwen planner": 15,
+   "notify by model": 3,
+   "notify by rule": 16,
+   "track_burn by model": 5,
+   "track_burn by rule": 115
+  },
+  "alerts": [
+   [
+    "plot1",
+    "11:47:04",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot1",
+    "14:48:59",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot1",
+    "14:54:55",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "12:42:42",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "13:18:24",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "14:31:38",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 120,
+  "direction_named": 55,
+  "seconds_median": 6.8,
+  "seconds_total": 1929,
+  "reports": [
+   [
+    "plot1",
+    "no new frames for 13637 s",
+    "model",
+    [
+     1,
+     10
+    ],
+    1
+   ],
+   [
+    "plot1",
+    "no new frames for 9408 s",
+    "model",
+    [
+     1,
+     47
+    ],
+    0
+   ],
+   [
+    "plot1",
+    "end of stream",
+    "model",
+    [
+     1,
+     64
+    ],
+    1
+   ],
+   [
+    "plot2",
+    "no new frames for 15756 s",
+    "model",
+    [
+     1,
+     11
+    ],
+    3
+   ],
+   [
+    "plot2",
+    "no new frames for 465 s",
+    "model",
+    [
+     1,
+     54
+    ],
+    1
+   ],
+   [
+    "plot2",
+    "no new frames for 3441 s",
+    "model",
+    [
+     1,
+     76
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "end of stream",
+    "model",
+    [
+     1,
+     91
+    ],
+    0
+   ],
+   [
+    "plot3",
+    "end of stream",
+    "model",
+    [
+     1,
+     15
+    ],
+    1
+   ]
+  ]
+ },
+ "monitor:burn-groundhog_ft_tiles-tiles16:held_out": {
+  "windows": 91,
+  "scored": 76,
+  "right": 76,
+  "fire_recall": "64/64",
+  "no_fire_specificity": "12/12",
+  "no_truth_called_fire": "5/15",
+  "decided_by": {
+   "decision model": 83,
+   "deep look": 8
+  },
+  "deep_looks": {
+   "rule": 8,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "continue": 24,
+   "track_spread": 65,
+   "alert": 2
+  },
+  "tool_calls": {
+   "decide by qwen planner": 24,
+   "deep_look by rule": 8,
+   "finish by qwen planner": 8,
+   "notify by model": 2,
+   "notify by rule": 7,
+   "track_burn by model": 3,
+   "track_burn by rule": 69
+  },
+  "alerts": [
+   [
+    "plot2",
+    "12:42:42",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "13:18:24",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "14:31:38",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 72,
+  "direction_named": 36,
+  "seconds_median": 6.91,
+  "seconds_total": 1025,
+  "reports": [
+   [
+    "plot2",
+    "no new frames for 15756 s",
+    "model",
+    [
+     1,
+     11
+    ],
+    3
+   ],
+   [
+    "plot2",
+    "no new frames for 465 s",
+    "model",
+    [
+     1,
+     54
+    ],
+    1
+   ],
+   [
+    "plot2",
+    "no new frames for 3441 s",
+    "model",
+    [
+     1,
+     76
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "end of stream",
+    "model",
+    [
+     1,
+     91
+    ],
+    0
+   ]
+  ]
+ },
+ "monitor:tests-groundhog_ft_tiles-tiles16": {
+  "windows": 20,
+  "scored": 20,
+  "right": 18,
+  "fire_recall": "12/14",
+  "no_fire_specificity": "6/6",
+  "no_truth_called_fire": "0/0",
+  "decided_by": {
+   "decision model": 20
+  },
+  "deep_looks": {
+   "rule": 0,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "track_spread": 12,
+   "continue": 8
+  },
+  "tool_calls": {
+   "notify by rule": 12,
+   "track_burn by rule": 12
+  },
+  "alerts": [
+   [
+    "FL-A_plot1_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-B_plot2_smallfire_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-C_plot2_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-F_plot1_burn_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-G_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-J_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-K_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-L_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-M_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-2_5",
+    "12:03:08",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-15_0",
+    "12:45:50",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-13_0",
+    "10:40:32",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 12,
+  "direction_named": 0,
+  "seconds_median": 4.76,
+  "seconds_total": 105,
+  "reports": []
+ },
+ "monitor:tests-groundhog_ft_tiles-tiles16:held_out": {
+  "windows": 16,
+  "scored": 16,
+  "right": 14,
+  "fire_recall": "10/12",
+  "no_fire_specificity": "4/4",
+  "no_truth_called_fire": "0/0",
+  "decided_by": {
+   "decision model": 16
+  },
+  "deep_looks": {
+   "rule": 0,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "track_spread": 10,
+   "continue": 6
+  },
+  "tool_calls": {
+   "notify by rule": 10,
+   "track_burn by rule": 10
+  },
+  "alerts": [
+   [
+    "FL-B_plot2_smallfire_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-C_plot2_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-G_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-J_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-K_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-L_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-M_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-2_5",
+    "12:03:08",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-15_0",
+    "12:45:50",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-13_0",
+    "10:40:32",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 10,
+  "direction_named": 0,
+  "seconds_median": 4.83,
+  "seconds_total": 85,
+  "reports": []
+ },
+ "monitor:burn-bison-tiles16": {
+  "windows": 170,
+  "scored": 123,
+  "right": 123,
+  "fire_recall": "101/101",
+  "no_fire_specificity": "22/22",
+  "no_truth_called_fire": "12/47",
+  "decided_by": {
+   "deep look": 83,
+   "decision model": 87
+  },
+  "deep_looks": {
+   "rule": 81,
+   "model": 2
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "continue": 121,
+   "track_spread": 43,
+   "look_closer": 6
+  },
+  "tool_calls": {
+   "decide by qwen planner": 247,
+   "deep_look by model": 2,
+   "deep_look by rule": 81,
+   "finish by qwen planner": 83,
+   "notify by rule": 5,
+   "track_burn by model": 1,
+   "track_burn by rule": 113
+  },
+  "alerts": [
+   [
+    "plot1",
+    "11:47:04",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot1",
+    "14:48:59",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "12:42:42",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "13:18:24",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "14:33:47",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 114,
+  "direction_named": 55,
+  "seconds_median": 7.79,
+  "seconds_total": 4843,
+  "reports": [
+   [
+    "plot1",
+    "no new frames for 13637 s",
+    "model",
+    [
+     1,
+     10
+    ],
+    1
+   ],
+   [
+    "plot1",
+    "no new frames for 9408 s",
+    "model",
+    [
+     1,
+     47
+    ],
+    0
+   ],
+   [
+    "plot1",
+    "end of stream",
+    "model",
+    [
+     1,
+     64
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "no new frames for 15756 s",
+    "model",
+    [
+     1,
+     11
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "no new frames for 465 s",
+    "model",
+    [
+     1,
+     54
+    ],
+    1
+   ],
+   [
+    "plot2",
+    "no new frames for 3441 s",
+    "model",
+    [
+     1,
+     76
+    ],
+    1
+   ],
+   [
+    "plot2",
+    "end of stream",
+    "model",
+    [
+     1,
+     91
+    ],
+    0
+   ],
+   [
+    "plot3",
+    "end of stream",
+    "model",
+    [
+     1,
+     15
+    ],
+    1
+   ]
+  ]
+ },
+ "monitor:burn-bison-tiles16:held_out": {
+  "windows": 91,
+  "scored": 76,
+  "right": 76,
+  "fire_recall": "64/64",
+  "no_fire_specificity": "12/12",
+  "no_truth_called_fire": "4/15",
+  "decided_by": {
+   "deep look": 43,
+   "decision model": 48
+  },
+  "deep_looks": {
+   "rule": 41,
+   "model": 2
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "continue": 62,
+   "look_closer": 4,
+   "track_spread": 25
+  },
+  "tool_calls": {
+   "decide by qwen planner": 128,
+   "deep_look by model": 2,
+   "deep_look by rule": 41,
+   "finish by qwen planner": 43,
+   "notify by rule": 3,
+   "track_burn by model": 1,
+   "track_burn by rule": 68
+  },
+  "alerts": [
+   [
+    "plot2",
+    "12:42:42",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "13:18:24",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "14:33:47",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 69,
+  "direction_named": 36,
+  "seconds_median": 7.61,
+  "seconds_total": 2529,
+  "reports": [
+   [
+    "plot2",
+    "no new frames for 15756 s",
+    "model",
+    [
+     1,
+     11
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "no new frames for 465 s",
+    "model",
+    [
+     1,
+     54
+    ],
+    1
+   ],
+   [
+    "plot2",
+    "no new frames for 3441 s",
+    "model",
+    [
+     1,
+     76
+    ],
+    1
+   ],
+   [
+    "plot2",
+    "end of stream",
+    "model",
+    [
+     1,
+     91
+    ],
+    0
+   ]
+  ]
+ },
+ "monitor:tests-bison-tiles16": {
+  "windows": 20,
+  "scored": 20,
+  "right": 17,
+  "fire_recall": "11/14",
+  "no_fire_specificity": "6/6",
+  "no_truth_called_fire": "0/0",
+  "decided_by": {
+   "decision model": 12,
+   "deep look": 8
+  },
+  "deep_looks": {
+   "rule": 8,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "track_spread": 11,
+   "continue": 9
+  },
+  "tool_calls": {
+   "decide by qwen planner": 23,
+   "deep_look by rule": 8,
+   "finish by qwen planner": 8,
+   "notify by rule": 11,
+   "track_burn by rule": 11
+  },
+  "alerts": [
+   [
+    "FL-A_plot1_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-B_plot2_smallfire_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-C_plot2_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-F_plot1_burn_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-G_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-K_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-L_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-M_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-2_5",
+    "12:03:08",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-15_0",
+    "12:45:50",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-13_0",
+    "10:40:32",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 11,
+  "direction_named": 0,
+  "seconds_median": 5.82,
+  "seconds_total": 411,
+  "reports": []
+ },
+ "monitor:tests-bison-tiles16:held_out": {
+  "windows": 16,
+  "scored": 16,
+  "right": 13,
+  "fire_recall": "9/12",
+  "no_fire_specificity": "4/4",
+  "no_truth_called_fire": "0/0",
+  "decided_by": {
+   "decision model": 10,
+   "deep look": 6
+  },
+  "deep_looks": {
+   "rule": 6,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "track_spread": 9,
+   "continue": 7
+  },
+  "tool_calls": {
+   "decide by qwen planner": 18,
+   "deep_look by rule": 6,
+   "finish by qwen planner": 6,
+   "notify by rule": 9,
+   "track_burn by rule": 9
+  },
+  "alerts": [
+   [
+    "FL-B_plot2_smallfire_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-C_plot2_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-G_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-K_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-L_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-M_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-2_5",
+    "12:03:08",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-15_0",
+    "12:45:50",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-13_0",
+    "10:40:32",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 9,
+  "direction_named": 0,
+  "seconds_median": 5.82,
+  "seconds_total": 318,
+  "reports": []
+ },
+ "monitor:burn-bison": {
+  "windows": 170,
+  "scored": 123,
+  "right": 123,
+  "fire_recall": "101/101",
+  "no_fire_specificity": "22/22",
+  "no_truth_called_fire": "12/47",
+  "decided_by": {
+   "decision model": 106,
+   "deep look": 64
+  },
+  "deep_looks": {
+   "rule": 64,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "continue": 103,
+   "track_spread": 64,
+   "look_closer": 2,
+   "alert": 1
+  },
+  "tool_calls": {
+   "decide by qwen planner": 192,
+   "deep_look by rule": 64,
+   "finish by qwen planner": 64,
+   "notify by model": 1,
+   "notify by rule": 5,
+   "track_burn by model": 65,
+   "track_burn by schedule": 2
+  },
+  "alerts": [
+   [
+    "plot1",
+    "11:47:04",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot1",
+    "14:48:59",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "12:42:42",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "13:18:24",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "14:33:47",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 67,
+  "direction_named": 32,
+  "seconds_median": 6.43,
+  "seconds_total": 5081,
+  "reports": [
+   [
+    "plot1",
+    "no new frames for 13637 s",
+    "model",
+    [
+     1,
+     10
+    ],
+    1
+   ],
+   [
+    "plot1",
+    "no new frames for 9408 s",
+    "model",
+    [
+     1,
+     47
+    ],
+    0
+   ],
+   [
+    "plot1",
+    "end of stream",
+    "model",
+    [
+     1,
+     64
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "no new frames for 15756 s",
+    "model",
+    [
+     1,
+     11
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "no new frames for 465 s",
+    "model",
+    [
+     1,
+     54
+    ],
+    3
+   ],
+   [
+    "plot2",
+    "no new frames for 3441 s",
+    "model",
+    [
+     1,
+     76
+    ],
+    0
+   ],
+   [
+    "plot2",
+    "end of stream",
+    "model",
+    [
+     1,
+     91
+    ],
+    0
+   ],
+   [
+    "plot3",
+    "end of stream",
+    "model",
+    [
+     1,
+     15
+    ],
+    1
+   ]
+  ]
+ },
+ "monitor:burn-bison:held_out": {
+  "windows": 91,
+  "scored": 76,
+  "right": 76,
+  "fire_recall": "64/64",
+  "no_fire_specificity": "12/12",
+  "no_truth_called_fire": "4/15",
+  "decided_by": {
+   "decision model": 51,
+   "deep look": 40
+  },
+  "deep_looks": {
+   "rule": 40,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "continue": 55,
+   "track_spread": 35,
+   "alert": 1
+  },
+  "tool_calls": {
+   "decide by qwen planner": 120,
+   "deep_look by rule": 40,
+   "finish by qwen planner": 40,
+   "notify by model": 1,
+   "notify by rule": 3,
+   "track_burn by model": 36,
+   "track_burn by schedule": 1
+  },
+  "alerts": [
+   [
+    "plot2",
+    "12:42:42",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "13:18:24",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "plot2",
+    "14:33:47",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 37,
+  "direction_named": 19,
+  "seconds_median": 7.38,
+  "seconds_total": 3481,
+  "reports": [
+   [
+    "plot2",
+    "no new frames for 15756 s",
+    "model",
+    [
+     1,
+     11
+    ],
+    2
+   ],
+   [
+    "plot2",
+    "no new frames for 465 s",
+    "model",
+    [
+     1,
+     54
+    ],
+    3
+   ],
+   [
+    "plot2",
+    "no new frames for 3441 s",
+    "model",
+    [
+     1,
+     76
+    ],
+    0
+   ],
+   [
+    "plot2",
+    "end of stream",
+    "model",
+    [
+     1,
+     91
+    ],
+    0
+   ]
+  ]
+ },
+ "monitor:tests-bison": {
+  "windows": 20,
+  "scored": 20,
+  "right": 14,
+  "fire_recall": "8/14",
+  "no_fire_specificity": "6/6",
+  "no_truth_called_fire": "0/0",
+  "decided_by": {
+   "decision model": 9,
+   "deep look": 11
+  },
+  "deep_looks": {
+   "rule": 11,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "track_spread": 8,
+   "continue": 12
+  },
+  "tool_calls": {
+   "decide by qwen planner": 32,
+   "deep_look by rule": 11,
+   "finish by qwen planner": 11,
+   "notify by rule": 8,
+   "track_burn by model": 8
+  },
+  "alerts": [
+   [
+    "FL-A_plot1_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-B_plot2_smallfire_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-C_plot2_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-F_plot1_burn_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-G_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-2_5",
+    "12:03:08",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-15_0",
+    "12:45:50",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-13_0",
+    "10:40:32",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 8,
+  "direction_named": 0,
+  "seconds_median": 60.67,
+  "seconds_total": 1552,
+  "reports": []
+ },
+ "monitor:tests-bison:held_out": {
+  "windows": 16,
+  "scored": 16,
+  "right": 10,
+  "fire_recall": "6/12",
+  "no_fire_specificity": "4/4",
+  "no_truth_called_fire": "0/0",
+  "decided_by": {
+   "deep look": 9,
+   "decision model": 7
+  },
+  "deep_looks": {
+   "rule": 9,
+   "model": 0
+  },
+  "deep_look_failed": 0,
+  "model_second_looks_that_changed_the_call": [],
+  "next_action": {
+   "track_spread": 6,
+   "continue": 10
+  },
+  "tool_calls": {
+   "decide by qwen planner": 27,
+   "deep_look by rule": 9,
+   "finish by qwen planner": 9,
+   "notify by rule": 6,
+   "track_burn by model": 6
+  },
+  "alerts": [
+   [
+    "FL-B_plot2_smallfire_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-C_plot2_burn_thermal",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "FL-G_plot2_smallfire_rgb",
+    "18:00:35",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-2_5",
+    "12:03:08",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-15_0",
+    "12:45:50",
+    "rule",
+    "fire detected"
+   ],
+   [
+    "SY-13_0",
+    "10:40:32",
+    "rule",
+    "fire detected"
+   ]
+  ],
+  "direction_updates": 6,
+  "direction_named": 0,
+  "seconds_median": 66.23,
+  "seconds_total": 1344,
+  "reports": []
+ }
+}
