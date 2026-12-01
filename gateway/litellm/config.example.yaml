@@ -94,3 +94,8 @@ general_settings:
       headers:
         Authorization: Bearer os.environ/UPSTREAM_API_KEY
         content-type: application/json
+    - path: /recon/groundhog-ft-tiles
+      target: http://127.0.0.1:8020/v1/systemone
+      headers:
+        Authorization: Bearer os.environ/UPSTREAM_API_KEY
+        content-type: application/json
