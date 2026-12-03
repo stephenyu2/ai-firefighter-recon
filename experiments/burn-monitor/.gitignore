@@ -1,0 +1,4 @@
+*.log
+results/monitor/smoke-*/
+results.prev-*/
+results.published/

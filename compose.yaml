@@ -1,0 +1,159 @@
+# The recon stack as containers, one per component (docs/containers.md). Start it with the step scripts in
+# scripts/docker/ (1_get_weights.sh, 2_up.sh, 3_check.sh, stop.sh); they set the profiles and variables below.
+#
+# Profiles
+#   gpu        fire classifier and Qwen3.8-27B FP8 (vLLM), one NVIDIA GPU
+#   d3         d3 decision-model gate (default gate; full1280 view)
+#   groundhog  untouched groundhog-1 gate on Infinity (tiles16 view), instead of d3
+#   ci         CPU-only stub that answers every model API, for CI and laptops; no weights, no GPU
+#   app        the recon client (brief CLI, burn monitor, smoke tests), run with `docker compose run --rm app ...`
+# gateway and webapp have no profile and always start.
+#
+# No weights or keys are in any image. Weights are mounted read-only from WEIGHTS_DIR (layout in docs/containers.md),
+# data from RECON_DATA_ROOT; the gateway key comes from docker/.env.stack, which 2_up.sh writes and git ignores.
+# Only the gateway (4000) and the console (8080) are published, and only on 127.0.0.1.
+name: recon
+
+x-gpu: &gpu
+  deploy:
+    resources:
+      reservations:
+        devices:
+          - driver: nvidia
+            device_ids: ["${GPU_ID:-0}"]
+            capabilities: [gpu]
+
+x-stack-env: &stack-env
+  env_file:
+    - path: docker/.env.stack
+      required: false
+
+services:
+  # ---------------- model servers (no published ports; reached through the gateway) ----------------
+  classifier:
+    <<: *gpu
+    profiles: [gpu]
+    build: {context: ., dockerfile: docker/classifier/Dockerfile}
+    image: recon-classifier:local
+    volumes:
+      - ${WEIGHTS_DIR:-./weights}/detector:/weights/detector:ro
+      - ${WEIGHTS_DIR:-./weights}/hf:/weights/hf:ro
+    restart: unless-stopped
+
+  d3:
+    <<: *gpu
+    profiles: [d3]
+    build: {context: ., dockerfile: docker/d3/Dockerfile}
+    image: recon-d3:local
+    volumes:
+      - ${WEIGHTS_DIR:-./weights}/d3:/weights/d3:ro
+      - d3-triton:/home/recon/.triton
+    restart: unless-stopped
+
+  groundhog:
+    <<: *gpu
+    profiles: [groundhog]
+    # the image every groundhog result was measured with (serving/groundhog/serve.sh); served name groundhog-1 is the
+    # groundhog_self gate in recon_gateway.deciders.ONEJEV
+    image: ghcr.io/michaelfeil/infinity_v3:nvidia-sha-f25b808
+    entrypoint: ["/usr/local/bin/infinity_v3"]
+    command: >-
+      --model-id /models/groundhog --served-model-name groundhog-1 --torch-device cuda --dtype bfloat16
+      --max-batch-tokens 32768 --decision-protocol onejev --hostname 0.0.0.0 --port 8000
+      --image-memory-budget-mib 8192 --payload-limit 64000000
+    environment:
+      INFINITY_TORCH_INPUT_UPLOAD_MAX_BYTES: "1073741824"
+      INFINITY_TORCH_PINNED_STAGING_MAX_BYTES: "1073741824"
+    volumes:
+      - ${WEIGHTS_DIR:-./weights}/groundhog-1:/models/groundhog:ro
+    restart: unless-stopped
+
+  qwen:
+    <<: *gpu
+    profiles: [gpu]
+    # flags from serving/README.md; the memory share and sequence cap are lowered so it fits next to the gate on one
+    # 96 GB card. It starts after the classifier and the gate have loaded, so vLLM sizes itself against what is left.
+    image: vllm/vllm-openai:v0.31.0
+    entrypoint: ["vllm"]
+    command:
+      - serve
+      - /models/qwen
+      - --served-model-name=Qwen/Qwen3.8-27B
+      - --host=0.0.0.0
+      - --port=8000
+      - --max-model-len=${QWEN_MAX_LEN:-32768}
+      - --gpu-memory-utilization=${QWEN_GPU_UTIL:-0.34}
+      - --max-num-seqs=${QWEN_MAX_SEQS:-16}
+      - '--limit-mm-per-prompt={"image": 6}'
+      - --enable-auto-tool-choice
+      - --tool-call-parser=qwen3_coder
+      - --reasoning-parser=qwen3
+      - --max-logprobs=20
+      - --enable-prefix-caching
+    ipc: host
+    environment:
+      HF_HUB_OFFLINE: "1"
+    volumes:
+      - ${WEIGHTS_DIR:-./weights}/qwen3.8-27b-fp8:/models/qwen:ro
+    depends_on:
+      classifier: {condition: service_healthy}
+      d3: {condition: service_healthy, required: false}
+      groundhog: {condition: service_started, required: false}
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 1200s
+      retries: 4
+    restart: unless-stopped
+
+  stub:
+    profiles: [ci]
+    build: {context: ., dockerfile: docker/stub/Dockerfile}
+    image: recon-stub:local
+    ports: ["127.0.0.1:${STUB_PORT:-9000}:9000"]
+
+  # ---------------- always on ----------------
+  gateway:
+    <<: *stack-env
+    build: {context: ., dockerfile: docker/gateway/Dockerfile}
+    image: recon-gateway:local
+    # Each UPSTREAM_* is the base URL of the service behind one gateway route (docker/gateway/render_config.py). The
+    # defaults are the GPU stack; 2_up.sh MODE=ci points them all at the stub. A route whose service is not running
+    # answers with a connection error.
+    environment:
+      UPSTREAM_QWEN: ${UPSTREAM_QWEN:-}
+      UPSTREAM_QWEN_FP8: ${UPSTREAM_QWEN_FP8:-http://qwen:8000}
+      UPSTREAM_CLASSIFIER: ${UPSTREAM_CLASSIFIER:-http://classifier:8010}
+      UPSTREAM_D3: ${UPSTREAM_D3:-http://d3:8030}
+      UPSTREAM_GROUNDHOG: ${UPSTREAM_GROUNDHOG:-}
+      UPSTREAM_GROUNDHOG_SELF: ${UPSTREAM_GROUNDHOG_SELF:-http://groundhog:8000}
+    ports: ["127.0.0.1:${GATEWAY_PORT:-4000}:4000"]
+    volumes:
+      - gateway-logs:/srv/gateway/logs
+    restart: unless-stopped
+
+  webapp:
+    build: {context: ., dockerfile: docker/webapp/Dockerfile}
+    image: recon-webapp:local
+    ports: ["127.0.0.1:${WEBAPP_PORT:-8080}:8080"]
+    restart: unless-stopped
+
+  # ---------------- client ----------------
+  app:
+    <<: *stack-env
+    profiles: [app]
+    build: {context: ., dockerfile: docker/app/Dockerfile}
+    image: recon-app:local
+    user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+    environment:
+      GATEWAY_URL: http://gateway:4000
+      RECON_LLM_MODEL: ${RECON_LLM_MODEL:-qwen38-27b-fp8}
+      HOME: /tmp
+    volumes:
+      - ${RECON_DATA_ROOT:-./data}:/data:ro
+      - ${OUT_DIR:-./out}:/out
+
+volumes:
+  d3-triton:
+  gateway-logs:

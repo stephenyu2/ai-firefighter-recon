@@ -9,6 +9,7 @@ pillow>=10.0
 pandas>=2.1
 scikit-learn>=1.4
 tifffile>=2024.1
+pyyaml>=6.0   # tests read the gateway and deployment YAML
 
 # Added as the pipeline is built (Milestone 2+):
 # torch

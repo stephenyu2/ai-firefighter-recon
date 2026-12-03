@@ -9,6 +9,7 @@ The recon gateway calls four kinds of model. Each one runs as its own HTTP serve
 | Vision LLM | Plans extra image checks, answers yes/no image probes from log-probs, writes the brief | vLLM (flags below) | one RTX PRO 6000 per Qwen3.8 build, L4 for Qwen3-VL-4B |
 | Kai 0.6B | Optional decision model: fire status from the evidence written as sentences | `kai/model.py` | L4 or RTX PRO 6000; small enough for a laptop |
 | Clef 27B / Clef-Flash 9B | Optional decision models: same question, also see the first and last frame | `clef/model.py` | one RTX PRO 6000 each |
+| groundhog-1 26B (4B active), fine-tuned | The burn monitor's gate: fire status from 16 image tiles and the thermal facts | Infinity server, `groundhog/serve.sh` | one RTX PRO 6000 |
 | d3 26B / d3-flash 8.4B / d3-mini 4.5B | Decision models that read the images directly; d3 is the first stage of the cascade (`experiments/decision-cascade/`) | `d3/model.py` | d3: one 80 GB+ card (H100, RTX PRO 6000); d3-flash and d3-mini: one L4 |
 
 ## Classifier, Kai, Clef and d3
@@ -17,7 +18,7 @@ Each `model.py` has a `Model` class with `load()` and `predict(dict) -> dict`. `
 FastAPI app with `POST /predict` and `GET /health`:
 
 ```bash
-pip install fastapi uvicorn torch transformers peft
+pip install fastapi uvicorn torch transformers peft accelerate pillow tifffile numpy   # classifier tested with torch 2.9.1, transformers 5.18.0, peft 0.21.1
 DETECTOR_DIR=path/to/weights python serving/http_server.py fire_classifier --port 8010
 python serving/http_server.py kai --port 8011
 CLEF_PATH=path/to/clef python serving/http_server.py clef --port 8012
@@ -41,6 +42,29 @@ D3_PATH=path/to/d3 python serving/http_server.py d3 --port 8014
   422. `D3_BATCH_SIZE=4` keeps start-up memory low on a 24 GB card. The repository runs its own code at load, so
   read it before running a new revision.
 
+## groundhog-1 (the burn monitor's gate)
+
+groundhog-1 and its fine-tune run on the Infinity server with the OneJev decision protocol, which answers System One
+requests at `/v1/systemone`. `groundhog/serve.sh` starts it on one GPU with Docker:
+
+```bash
+hf download baselabs/groundhog-1 --revision f4e4a46e0f7f14499dc1e5b080e3b50f2333ded8 --local-dir groundhog-1
+serving/groundhog/serve.sh ./groundhog-1 groundhog-1                   # untouched
+serving/groundhog/serve.sh path/to/groundhog-fire-gate/final           # the fine-tune (training/groundhog-sft)
+```
+
+- **Limits.** The `tiles16` view sends 16 images of 1280 x 1024 per request (`recon_gateway.cascade.VIEWS`). The
+  server's defaults refuse that (an 8 MB payload limit, a 512 MiB image budget and a native input upload budget that
+  fits about 8 such images), so `serve.sh` raises all three. 16 images is the server's own maximum per request.
+- **GPU.** We measured every groundhog result on one RTX PRO 6000 (96 GB). The weights take 52 GB in BF16.
+- **Options.** `GPUS=2` pins the server to one GPU of a multi-GPU node (the default `all` lets it land on GPU 0),
+  `BIND=127.0.0.1` publishes the unauthenticated port on the local machine only (the default is every interface),
+  `PORT` sets the host port and `DOCKER_NAME` names the container. `scripts/runbook/40_serve.sh` uses all four.
+- **Calling it.** Set `RECON_GROUNDHOG_FT_TILES_URL=http://HOST:8000/v1/systemone` (or route it through the gateway
+  as `/recon/groundhog-ft-tiles`), then `python experiments/burn-monitor/run_monitor.py burn groundhog_ft_tiles --view
+  tiles16`. In code, `recon_gateway.monitor.BurnMonitor()` uses this gate and view by default. The served name must
+  match `recon_gateway.deciders.ONEJEV` (`groundhog-1-ft-tiles` for the fine-tune).
+
 Hosted deployment configs for these servers and the vLLM builds are in [`../deploy/`](../deploy/).
 
 ## Vision LLMs (vLLM 0.31.0)
@@ -54,6 +78,7 @@ Revisions are the ones we tested.
 | `qwen38-27b-fp8` | `Qwen/Qwen3.8-27B-FP8` (`017b9c7a`) | |
 | `qwen38-27b-int4` | `RedHatAI/Qwen3.8-27B-INT4` (`91bd022d`) | |
 | `qwen38-27b-nvfp4` | `Inferact/Qwen3.8-27B-NVFP4` (`6128240e`) | needs a Blackwell GPU |
+| `qwen38-27b-probe-lora` | `Qwen/Qwen3.8-27B` (`1d4bf0f2`) with the `training/qwen-probe` LoRA merged in (the training job's `final/` folder; not trained yet) | same as `qwen38-27b-bf16`, serving the merged folder |
 | `qwen3vl-4b` | `Qwen/Qwen3-VL-4B-Instruct` (`ebb281ec`) | `--max-model-len 16384 --tool-call-parser hermes`, no reasoning parser |
 
 Common flags for the Qwen3.8 builds (BF16 shown):

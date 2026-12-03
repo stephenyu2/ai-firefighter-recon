@@ -1,0 +1,30 @@
+model_name: recon-d3-ft-rtx6000
+description: "d3 fine-tuned as the fire-status gate (training/d3-sft). Same serving code, runtime and GPU as d3-rtx6000; only the weights differ."
+python_version: py312
+requirements:
+  - torch==2.11.0
+  - torchvision==0.26.0
+  - transformers==5.17.0
+  - accelerate>=1.10
+  - safetensors>=0.6
+  - huggingface_hub>=1.0
+  - flash-linear-attention==0.5.2
+  - einops==0.8.2
+  - pillow>=10.0
+training_checkpoints:
+  download_folder: /models/training_checkpoints
+  artifact_references:
+    - training_job_id: TRAINING_JOB_ID  # deploy/assemble.py d3-ft-rtx6000 --training-job <id> fills this in
+      paths:
+        - "rank-0/d3-fire-gate/final"
+environment_variables:
+  # the merged package train_d3.py writes: d3's own runtime files, tokenizer and processor next to the new weights
+  D3_PATH: /models/training_checkpoints/TRAINING_JOB_ID/rank-0/d3-fire-gate/final
+  HF_HUB_OFFLINE: "1"
+resources:
+  accelerator: RTX_PRO_6000
+  use_gpu: true
+runtime:
+  predict_concurrency: 4
+  health_checks:
+    startup_threshold_seconds: 1800

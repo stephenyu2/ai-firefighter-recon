@@ -38,6 +38,16 @@ model_list:
       extra_body:
         chat_template_kwargs:
           enable_thinking: false
+  # Qwen3.8-27B with the flames-probe LoRA merged in (training/qwen-probe); same served name and settings as the bf16 route
+  - model_name: qwen38-27b-probe-lora
+    litellm_params:
+      model: openai/Qwen/Qwen3.8-27B
+      api_base: http://127.0.0.1:8006/v1
+      api_key: os.environ/UPSTREAM_API_KEY
+      timeout: 600
+      extra_body:
+        chat_template_kwargs:
+          enable_thinking: false
   - model_name: qwen3vl-4b
     litellm_params:
       model: openai/Qwen/Qwen3-VL-4B-Instruct
@@ -91,6 +101,11 @@ general_settings:
         content-type: application/json
     - path: /recon/d3-flash
       target: http://127.0.0.1:8017/predict
+      headers:
+        Authorization: Bearer os.environ/UPSTREAM_API_KEY
+        content-type: application/json
+    - path: /recon/groundhog-ft-tiles
+      target: http://127.0.0.1:8020/v1/systemone
       headers:
         Authorization: Bearer os.environ/UPSTREAM_API_KEY
         content-type: application/json

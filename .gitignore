@@ -35,3 +35,9 @@ serving/fire_classifier/weights/
 .DS_Store
 .idea/
 .vscode/
+
+# Container stack (scripts/docker): the gateway key, saved settings, mounted weights and results
+docker/.env.stack
+docker/.stack-settings
+weights/
+out/

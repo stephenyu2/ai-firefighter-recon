@@ -58,6 +58,10 @@ Results so far:
 | [`experiments/full-burn-benchmark`](experiments/full-burn-benchmark/) | How fast and how accurate is the detector over a whole burn, on which GPU and precision, and on a site it never saw | `report/full_burn_report.html` |
 | [`experiments/gateway-model-trials`](experiments/gateway-model-trials/) | Which LLM build should run the gateway, should a decision model make the fire call, and does an observer guidance prompt help | `report/gateway_model_trials.html` |
 | [`experiments/decision-cascade`](experiments/decision-cascade/) | Can the d3 decision models read the images and make the fire call, and does a cascade (d3 first, Qwen3.8 on low confidence) hold up over a whole burn | `report/decision_cascade_trials.html` |
+| [`experiments/burn-monitor`](experiments/burn-monitor/) | Can the cascade run live over a whole burn (fire call, spread direction, alerts, end-of-burn report), which image view helps, and can a fine-tuned groundhog-1 replace d3 as the gate | `README.md` |
+
+A one-page overview of the project's stages, with an architecture diagram and what each stage bought:
+[`docs/project-stages.html`](docs/project-stages.html) (download it and open it in a browser).
 
 Main findings so far:
 
@@ -69,6 +73,15 @@ Main findings so far:
 - **Decision cascade:** d3 deciding first and handing low-confidence windows to Qwen3.8 ties the best method on the test
   sequences (17 of 20) and called every labeled window of the Florida burn correctly, at 2.2 s per image. Its remaining
   misses are small RGB-only fires that d3 calls "no fire" with high confidence.
+- **Burn monitor (final):** the default gate is untouched d3 shown full 1280 x 1024 frames: 18 of 20 test sequences
+  and 118 of 123 burn windows on the gate alone, up from 15 of 20 at 640 x 512. The image view did most of the work:
+  the gate models squeeze every image into a fixed token budget, so small fires only show up when the gate gets
+  sharper frames (d3) or each quarter frame as its own image (groundhog-1 and bison). As an experiment I also
+  fine-tuned groundhog-1 (4B active parameters, one GPU) on our windows; it matched d3 at 1280 on held-out data and
+  called every labeled burn window right (123 of 123) in the full workflow. Those fine-tuned weights are not released;
+  the runbook retrains them on your own GPUs. Details and limits:
+  [`experiments/burn-monitor/README.md`](experiments/burn-monitor/README.md),
+  [`training/groundhog-sft/README.md`](training/groundhog-sft/README.md), [`serving/README.md`](serving/README.md).
 
 ## Repository structure
 
@@ -77,9 +90,9 @@ Main findings so far:
 ├── .github/workflows/ci.yml   # continuous integration (pytest)
 ├── src/recon_gateway/         # the gateway: tools, agent loop, brief schema, policy checks, CLI
 ├── gateway/                   # LiteLLM proxy config, request logging, route checks
-├── serving/                   # model servers (fire classifier, Kai, Clef) and vLLM settings
+├── serving/                   # model servers (fire classifier, Kai, Clef, d3, groundhog) and vLLM settings
 ├── deploy/                    # hosted deployment and training-job configs (see deploy/README.md)
-├── training/                  # detector fine-tuning (LoRA/QLoRA, purged CV) and the precision study
+├── training/                  # detector fine-tuning, the precision study, groundhog-1 and d3 gate fine-tunes
 ├── experiments/               # baselines, full-burn benchmark, gateway model trials (scripts, results, reports)
 ├── examples/briefs/           # sample briefs
 ├── docs/                      # design notes
@@ -116,6 +129,27 @@ or escalates to the Qwen writeup. Details in [`webapp/README.md`](webapp/README.
 
 A 90-second walkthrough is on YouTube: [demo video](https://www.youtube.com/watch?v=f_WylvfU87s).
 The narration it follows is in [`webapp/demo_script.md`](webapp/demo_script.md).
+
+### Reproduce the results on your own GPUs
+
+[`docs/runbook.md`](docs/runbook.md) rebuilds everything from public data and public base models on one GPU node
+from any provider (8 x H100 80 GB or 4 x B200): data preparation, training the fire detector and the groundhog-1
+gate, serving every model behind the gateway, the evaluation, and publishing your weights to Hugging Face. The
+numbered scripts are in [`scripts/runbook/`](scripts/runbook/).
+
+### Run the stack in containers (one GPU)
+
+Each component (fire classifier, decision-model gate, Qwen3.8-27B, LiteLLM gateway, recon app, replay console) runs
+in its own container from [`compose.yaml`](compose.yaml), with weights mounted at run time. On one 96 GB GPU:
+
+```bash
+bash scripts/docker/1_get_weights.sh   # public weights
+bash scripts/docker/2_up.sh            # build and start
+bash scripts/docker/3_check.sh         # end-to-end smoke tests
+```
+
+`MODE=ci` runs the same stack with a CPU stub in place of the models, which is what CI does. Details, memory notes and
+options are in [`docs/containers.md`](docs/containers.md).
 
 ### Run the full pipeline
 

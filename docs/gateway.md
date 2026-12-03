@@ -72,6 +72,52 @@ status probability is at least 0.80 and the answer is not "unclear", that is the
 deeper pass with `probe_all=True` (guided image checks on every frame) and d3's probabilities passed in as
 `extra_evidence`; failed passes are retried up to 2 times. Results: `experiments/decision-cascade/`.
 
+## Burn monitor (live, one window at a time)
+
+`recon_gateway.monitor` runs the cascade over a whole burn as 8-frame windows arrive, and adds three things on top of
+it: a spread direction whenever fire is detected, alerts, and an end-of-burn report.
+
+```mermaid
+flowchart TD
+    W[New 8-frame window] --> M[detect_fire<br/>thermal facts]
+    M --> G[Decision model, one request<br/>fire status + next_action]
+    G --> R{Top status probability >= 0.80,<br/>not unclear, and no<br/>thermal conflict?}
+    R -- yes --> C[Decision model's call]
+    R -- no --> DL[Deeper look<br/>Qwen3.8-27B decide/finish]
+    G -. next_action = look_closer .-> DL
+    DL --> C
+    C --> F{Fire detected?}
+    F -- yes --> D[Direction step<br/>burn tracker over the last 10 min]
+    F -- no --> A{next_action asks for<br/>track_spread or alert?}
+    A -- yes --> D
+    A -- no --> AL
+    D --> AL[Alert rules<br/>first fire of a flight, model's alert, cooldown]
+    AL --> U[Status update to the console<br/>call, tools run, thermal, direction]
+    U --> I{No new frames<br/>for 2 min, or stream ends?}
+    I -- yes --> REP[End-of-burn report]
+```
+
+1. **Fire call.** As in the cascade: the decision model's answer stands at 0.80 or above, unless it is "unclear" or it
+   contradicts the thermal camera (pixels at or above 80 C, but a call other than fire); otherwise the deeper look
+   decides. In the same request the model also answers `next_action` (continue, look_closer, track_spread or alert);
+   it can ask for a deeper look on a call the rule accepted, but a second look can never remove an accepted fire.
+   The window is shown to the decision model in one of three views (`cascade.VIEWS`): the 8 frames at 640 x 512, at
+   1280 x 1024, or `tiles16` (frames 1, 3, 5 and 7, each as four 1280 x 1024 tiles cut from a 2560 x 2048 copy).
+   The classifier, the thermal facts and the deeper look always use the 640 frames.
+2. **Fire detected, then direction.** Every window whose final call is fire runs the burn tracker
+   (`burn_tracker.BurnTracker`). It compares 8 frames spread over the last 10 minutes of the flight (at least 5), removes
+   camera motion, and reports the direction the hot area moved in frame terms ("toward top of frame"), or why it
+   cannot tell. It is arithmetic on the thermal frames, with no model call. Windows that are not fire run it only when
+   the model asks (for example on smoke).
+3. **Alerts.** The first fire window of a flight always alerts, and the rule keeps trying on the next fire windows
+   until that alert is delivered; the model can alert too; a repeat within 5 minutes is held back unless the status
+   got worse.
+   A step that fails after the decision model has answered (the deeper look, the tracker, an alert) is recorded on
+   that window's update; the call already made stands and the burn carries on.
+4. **End of burn.** When no frames arrive for 2 minutes, or the stream ends, `burn_report` writes the report: facts
+   from code (times observed, fire windows, alerts, last direction), a narrative from the LLM under a strict schema,
+   and policy checks that remove start or end times, speeds, areas and compass directions the data cannot support.
+
 ## Output
 
 - `brief.md`: the brief as a table plus observations, inferences and limitations.

@@ -1,0 +1,56 @@
+# Build context for every image in docker/ (the repo root). Images get code only: data, weights, caches, secrets and
+# run outputs stay out, and are mounted at run time instead.
+
+# version control and CI
+.git
+.github
+
+# secrets and local settings
+**/.env
+**/.env.*
+docker/.stack-settings
+gateway/litellm/config.yaml
+gateway/litellm/config.yaml.bak
+
+# data and weights (mounted at run time: RECON_DATA_ROOT, WEIGHTS_DIR)
+data
+weights
+**/*.pt
+**/*.pth
+**/*.bin
+**/*.onnx
+**/*.safetensors
+**/*.gguf
+**/*.tif
+**/*.tiff
+**/*.mp4
+**/*.avi
+**/checkpoints
+**/ckpts
+serving/fire_classifier/weights
+
+# environments and caches
+.venv
+.venv-*
+venv
+env
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/.ipynb_checkpoints
+**/node_modules
+**/.DS_Store
+.idea
+.vscode
+
+# run outputs: logs and result files (the app image needs only the Florida index)
+**/logs
+**/*.log
+experiments/*/results
+!experiments/full-burn-benchmark/results/florida_index.csv
+results
+out
+compose.yaml
+
+# hosted-deployment configs, not used by any image
+deploy
