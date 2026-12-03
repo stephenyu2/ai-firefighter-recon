@@ -24,3 +24,4 @@ six==1.17.0
 threadpoolctl==3.7.0
 tifffile==2026.9.20
 urllib3==2.8.0
+pyyaml==6.0.3
