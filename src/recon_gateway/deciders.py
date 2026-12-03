@@ -88,9 +88,9 @@ def decide(name, evidence, seq, headers, probes=None):
     measured = {k: v for k, v in evidence.items() if k not in ("decisions", "probes", "planner_probes")}  # measurements only
     if probes:
         measured["decisions"] = probes  # kai_decider.state_text verbalizes question, answer and confidence per probe
-    body = {"model": MODEL_NAMES[name], "state": state_text(measured), "questions": QUESTIONS}
-    if SEES_IMAGES[name]:
-        body["images"] = [media(name, f.rgb_b64(max_side=640)) for f in (seq.frames[0], seq.frames[-1])]
+    # request_body puts the images where each server reads them (groundhog and bison: inside state.messages)
+    images = [f.rgb_b64(max_side=640) for f in (seq.frames[0], seq.frames[-1])] if SEES_IMAGES[name] else []
+    body = request_body(name, state_text(measured), QUESTIONS, images)
     t0 = time.perf_counter()
     r = None
     for attempt in range(30):  # retry cold starts and 5xx only; a 4xx is a bad request and fails at once

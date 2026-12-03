@@ -8,6 +8,10 @@ sequences, the way it would run during a live flight (`src/recon_gateway/monitor
 direction; it sends alerts, and when a flight ends it writes an end-of-burn report. It also holds the gate comparisons
 that decided which decision model and which image view the monitor uses.
 
+**Which gate to run.** The default gate is untouched d3 at 1280 x 1024 (18 of 20 test sequences, 118 of 123 burn
+windows on the gate alone), which is what the container stack serves. The fine-tuned groundhog-1 rows below are
+experiment results: its weights are not released, and `scripts/runbook/30_groundhog.sh` retrains it on your own GPUs.
+
 ## What I changed, and what it did
 
 | Change | Effect on the held-out data (Florida plot 2 and the Sycan test sequences) |

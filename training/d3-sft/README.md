@@ -8,6 +8,10 @@ only the weights change.
 
 By Spencer Theissen-Vang.
 
+**Weights not released.** The fine-tuned weights from this run are not published and are not part of this repo; the
+numbers below are an experiment result. The fine-tune was not used in the end (see Result), and the default stack
+([`docs/containers.md`](../../docs/containers.md)) serves untouched d3.
+
 ## Result
 
 I ran it once, with the settings below fixed before the run (LoRA rank 16, learning rate 1e-4, 8 rows per step, one

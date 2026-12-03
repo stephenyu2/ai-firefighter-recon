@@ -13,6 +13,11 @@ fine-tunes it on our own windows.
 I ran the fine-tune twice. The first run used the 640 x 512 frames the gate had always been sent and changed almost
 nothing. The second used the `tiles16` view (below) and is the one that matches d3.
 
+**Weights not released.** The fine-tuned weights from these runs are not published and are not part of this repo, so
+the numbers below are experiment results you cannot load directly. To get a fine-tuned gate, retrain it on your own
+GPUs with [`scripts/runbook/30_groundhog.sh`](../../scripts/runbook/30_groundhog.sh) (see `docs/runbook.md`). The
+default stack ([`docs/containers.md`](../../docs/containers.md)) uses untouched public models only.
+
 ## Results
 
 Held-out rows (Florida plot 2 and the Sycan test groups, never trained on; 148 rows, every window RGB-only and, where
