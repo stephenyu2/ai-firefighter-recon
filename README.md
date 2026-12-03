@@ -60,6 +60,9 @@ Results so far:
 | [`experiments/decision-cascade`](experiments/decision-cascade/) | Can the d3 decision models read the images and make the fire call, and does a cascade (d3 first, Qwen3.8 on low confidence) hold up over a whole burn | `report/decision_cascade_trials.html` |
 | [`experiments/burn-monitor`](experiments/burn-monitor/) | Can the cascade run live over a whole burn (fire call, spread direction, alerts, end-of-burn report), which image view helps, and can a fine-tuned groundhog-1 replace d3 as the gate | `README.md` |
 
+A one-page overview of the project's stages, with an architecture diagram and what each stage bought:
+[`docs/project-stages.html`](docs/project-stages.html) (download it and open it in a browser).
+
 Main findings so far:
 
 - **Thermal:** with thermal data, every Qwen3.8 build gets fire status right on every thermal brief.
