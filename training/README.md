@@ -33,3 +33,7 @@ Its result from our B200 run is
 
 `final_dinov2b_lora_strongaug` is the detector the gateway serves as `dinov2_lora`, and `final_dinov2g_qlora` is
 `dinov2g_qlora`. See `serving/README.md` for how to load them.
+
+DINOv2-B LoRA does not need a GPU: with `DEV=cpu`, `python train_cv.py dinov2b_lora_strongaug` runs the whole protocol
+on a laptop CPU in about 95 minutes. The detector in [`models/fire-detector/`](../models/fire-detector/) was trained
+that way (purged CV recall 0.994, no false alarms) and is the one the container stack serves.

@@ -1,0 +1,27 @@
+{
+  "base_model": "facebook/dinov2-base",
+  "width": 308,
+  "height": 252,
+  "mean": [
+    0.48500001430511475,
+    0.4560000002384186,
+    0.4059999883174896
+  ],
+  "std": [
+    0.2290000021457672,
+    0.2240000069141388,
+    0.22499999403953552
+  ],
+  "threshold_default": 0.5,
+  "threshold_recall98": 0.5508837774395943,
+  "trained_on": "all 738 FLAME 3 CV-subset frames",
+  "lora": {
+    "r": 16,
+    "alpha": 16,
+    "targets": [
+      "q_proj",
+      "v_proj"
+    ]
+  },
+  "feature": "concat(CLS, mean patch)"
+}

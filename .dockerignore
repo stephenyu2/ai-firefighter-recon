@@ -15,6 +15,7 @@ gateway/litellm/config.yaml.bak
 # data and weights (mounted at run time: RECON_DATA_ROOT, WEIGHTS_DIR)
 data
 weights
+models
 **/*.pt
 **/*.pth
 **/*.bin

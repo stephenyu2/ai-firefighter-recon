@@ -41,3 +41,7 @@ docker/.env.stack
 docker/.stack-settings
 weights/
 out/
+
+# the fire detector I trained on a laptop CPU (2.3 MB); step 1 of the container stack uses it
+!models/fire-detector/head.pt
+!models/fire-detector/adapter/adapter_model.safetensors

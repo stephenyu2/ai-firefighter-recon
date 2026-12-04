@@ -10,8 +10,9 @@
 #   d3/               vllm-sr/d3 with its runtime code (GATE=d3)
 #   groundhog-1/      baselabs/groundhog-1 (GATE=groundhog)
 #   hf/               Hugging Face cache with the classifier's base models: facebook/dinov2-base, openai/clip-vit-large-patch14
-#   detector/         the fire classifier's trained DINOv2-B LoRA. There is no public copy: set DETECTOR_REPO to a
-#                     Hugging Face repo that holds one, or DETECTOR_DIR to a folder from scripts/runbook/20_detector.sh.
+#   detector/         the fire classifier's trained DINOv2-B LoRA: models/fire-detector in this repo (2.3 MB, trained
+#                     on a laptop CPU), unless DETECTOR_DIR (a folder from scripts/runbook/20_detector.sh) or
+#                     DETECTOR_REPO (a Hugging Face repo) points at another one.
 # HF_TOKEN is passed through when set (none of these repos needs one). MODE=ci needs no weights and exits at once.
 set -euo pipefail
 # shellcheck source=scripts/docker/common.sh
@@ -66,9 +67,14 @@ elif [ -n "${DETECTOR_DIR:-}" ] && [ -f "$DETECTOR_DIR/detector/serving_config.j
 elif [ -n "${DETECTOR_REPO:-}" ]; then
   log "detector/: downloading $DETECTOR_REPO"
   hf download "$DETECTOR_REPO" ${DETECTOR_REV:+--revision "$DETECTOR_REV"} --local-dir /w/detector/detector
+elif [ -f "$REPO/models/fire-detector/serving_config.json" ]; then
+  log "detector/: copying models/fire-detector from the repo"
+  mkdir -p "$W/detector/detector"
+  cp -r "$REPO/models/fire-detector/adapter" "$REPO/models/fire-detector/head.pt" \
+        "$REPO/models/fire-detector/serving_config.json" "$W/detector/detector/"
 else
-  die "no trained detector: set DETECTOR_REPO (a Hugging Face repo) or DETECTOR_DIR (scripts/runbook/20_detector.sh
-       output), then run this again. Everything else is in $W."
+  die "no trained detector: models/fire-detector is missing; set DETECTOR_DIR (scripts/runbook/20_detector.sh output)
+       or DETECTOR_REPO (a Hugging Face repo), then run this again. Everything else is in $W."
 fi
 if [ -f "$W/detector/detector_giant/serving_config.json" ]; then
   log "hf/: facebook/dinov2-giant for detector_giant/"
