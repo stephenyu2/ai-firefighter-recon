@@ -58,12 +58,12 @@ weights/
   d3/                vllm-sr/d3 @ 093cffba            (GATE=d3)
   groundhog-1/       baselabs/groundhog-1 @ f4e4a46e  (GATE=groundhog)
   hf/                Hugging Face cache: facebook/dinov2-base, openai/clip-vit-large-patch14
-  detector/detector/ the trained fire detector (serving_config.json, adapter/, head.pt)
+  detector/detector/ the trained fire detector (serving_config.json, adapter/, head.pt), copied from models/fire-detector
 ```
 
-The fire detector has no public copy yet. Point the script at one with `DETECTOR_REPO=<hf repo>` or
-`DETECTOR_DIR=<folder>` from [`scripts/runbook/20_detector.sh`](../scripts/runbook/20_detector.sh), which trains it
-from FLAME 3 on one GPU. Set `WEIGHTS_DIR` to keep the weights somewhere other than `weights/` in the repo.
+The fire detector is in the repo at [`models/fire-detector/`](../models/fire-detector/) (2.3 MB; I trained it on a
+laptop CPU, see its README). To use another one, set `DETECTOR_DIR=<folder>` from
+[`scripts/runbook/20_detector.sh`](../scripts/runbook/20_detector.sh) or `DETECTOR_REPO=<hf repo>`. Set `WEIGHTS_DIR` to keep the weights somewhere other than `weights/` in the repo.
 
 d3 ships its own Python code (`d3_runtime.py`) and runs it at load, so read it before mounting a new revision.
 

@@ -194,6 +194,9 @@ threshold comes from your own CV scores. `train_cv.py` writes a failure as a `FA
 so the script checks `results/summary.csv` and stops on a failure. At the end it links the finals into `DETECTOR_DIR`
 (`$WORK/detector`).
 
+No GPU needed: the repo already ships a detector trained on a laptop CPU in `models/fire-detector/`, and you can train
+your own the same way (`DEV=cpu python train_cv.py dinov2b_lora_strongaug` in `training/flame3-lora`, about 95 minutes).
+
 For a quick check first, `SMOKE=1 bash scripts/runbook/20_detector.sh` trains on 120 frames for one epoch into
 `$WORK/ckpt/detector-smoke`.
 

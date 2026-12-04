@@ -92,6 +92,7 @@ Main findings so far:
 ├── gateway/                   # LiteLLM proxy config, request logging, route checks
 ├── serving/                   # model servers (fire classifier, Kai, Clef, d3, groundhog) and vLLM settings
 ├── deploy/                    # hosted deployment and training-job configs (see deploy/README.md)
+├── models/fire-detector/      # the fire detector the container stack serves (trained on a laptop CPU, 2.3 MB)
 ├── training/                  # detector fine-tuning, the precision study, groundhog-1 and d3 gate fine-tunes
 ├── experiments/               # baselines, full-burn benchmark, gateway model trials (scripts, results, reports)
 ├── examples/briefs/           # sample briefs
