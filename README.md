@@ -61,7 +61,7 @@ Results so far:
 | [`experiments/burn-monitor`](experiments/burn-monitor/) | Can the cascade run live over a whole burn (fire call, spread direction, alerts, end-of-burn report), which image view helps, and can a fine-tuned groundhog-1 replace d3 as the gate | `README.md` |
 
 A one-page overview of the project's stages, with an architecture diagram and what each stage bought:
-[`docs/project-stages.html`](docs/project-stages.html) (download it and open it in a browser).
+[`docs/project-stages.pdf`](docs/project-stages.pdf).
 
 Main findings so far:
 
