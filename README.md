@@ -96,6 +96,7 @@ Main findings so far:
 ├── training/                  # detector fine-tuning, the precision study, groundhog-1 and d3 gate fine-tunes
 ├── experiments/               # baselines, full-burn benchmark, gateway model trials (scripts, results, reports)
 ├── examples/briefs/           # sample briefs
+├── examples/burn-windows/     # first drone frame and thermal overlay of every window of both burns
 ├── docs/                      # design notes
 ├── webapp/                    # replay console demo
 ├── scripts/                   # helper scripts
