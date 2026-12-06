@@ -4,6 +4,8 @@ Mission software that turns a UAV's wildfire feed into a lightweight, structured
 
 CIS 5980 AI Capstone (Fall 2026) - AI Engineering track
 
+Demo video (burn monitor walkthrough): https://youtu.be/BBmZIieDCbM
+
 ## Problem
 
 During an active wildfire, an air attack supervisor reconstructs the fire's state from choppy radio traffic and raw drone video, a slow and error-prone process. Deployed wildfire AI today focuses on early detection ("is there a fire?") from fixed cameras and satellites. Little that is publicly deployed converts a drone's live aerial feed into the structured situational picture a supervisor needs once a fire is already located and crews are responding. That gap is what this project targets.
@@ -13,15 +15,15 @@ During an active wildfire, an air attack supervisor reconstructs the fire's stat
 - **Input:** UAV video and thermal imagery, processed frame-by-frame as if it were a live feed.
 - **Output:** a structured reconnaissance brief containing
   - fire and smoke presence and extent (from a fine-tuned detector),
-  - relative spread direction and trend (from an open vision-language model, with a deterministic baseline for comparison),
+  - relative spread direction and trend (from a deterministic thermal mask-tracker, written up in the brief),
   - a confidence flag.
 
 The system is decision-support, not autonomous dispatch: a human stays in the loop for any action taken on the brief.
 
 ## Approach
 
-- **Detection:** fine-tune a pretrained detector for fire/smoke, with the decision threshold tuned for recall. Backbone comparison across YOLO / ResNet / MobileNet on the accuracy-versus-size tradeoff.
-- **Spread direction and trend:** prompt Molmo 2 (open-weight vision-language model) to describe fire movement across frames, evaluated against a deterministic mask-tracking baseline.
+- **Detection:** fine-tune DINOv2-B with LoRA for fire/smoke on FLAME 3 RGB, with the decision threshold tuned for recall and a CLIP ViT-L/14 zero-shot second opinion.
+- **Spread direction and trend:** a deterministic thermal mask-tracker measures fire movement across frames; an open vision-language model (Qwen3.8-27B) writes the brief, and a measurement rule checks its claims against the tracker.
 - Frame handling and the baseline use OpenCV.
 
 ## Data
@@ -191,7 +193,7 @@ points.
 | --- | --- |
 | Caroline O'Sullivan | Data (FLAME 3 + Boreal acquisition, preprocessing, splits); Documentation / repository |
 | Spencer Theissen-Vang | Modeling (backbone selection and comparison, fine-tuning, recall-tuned thresholding) |
-| Stephen Yu | Modeling (deterministic mask-tracking baseline; Molmo 2 integration and prompting) |
+| Stephen Yu | Tier 2 spread-direction mask-tracking baseline; the replay console and burn monitor front end |
 | Joe Lucas | Evaluation (metrics, test set, trend scoring); Application (assembling the brief; demo) |
 
 ## License
