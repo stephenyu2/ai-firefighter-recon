@@ -25,11 +25,11 @@ Run it locally first:
 **[scrub to the last window of the flight; the report fills in]**
 "At the end of a flight the right column becomes the end-of-burn report: timeline, spread, limitations, written by Qwen under a strict schema and checked by code."
 
-**[flip the decision model from groundhog-1 to bison]**
-"Same pipeline, different gate. groundhog-1 decides most windows itself; bison hedges and sends far more to the deeper look. Same accuracy on the burn, but slower. That is the speed and cost knob."
+**[flip the decision model from groundhog-1 fine-tuned to bison]**
+"Same pipeline, different gate. The fine-tuned groundhog-1 decides most windows itself; bison hedges and sends far more to the deeper look. Same accuracy on the burn, but slower. That is the speed and cost knob."
 
 ---
 
-Headline numbers: groundhog-1 called every burn window with ground truth right
+Headline numbers: the fine-tuned groundhog-1 (an experiment; its weights are not released) called every burn window with ground truth right
 (123 of 123) and every held-out plot 2 window (76 of 76), deciding 155 windows
 itself and sending 15 to the deeper look; the whole burn runs in about 32 minutes.

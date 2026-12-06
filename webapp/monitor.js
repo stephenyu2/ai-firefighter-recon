@@ -45,6 +45,7 @@
       b.setAttribute("data-gate", g.id);
       b.setAttribute("aria-current", g.id === curGate.id ? "true" : "false");
       b.textContent = g.label;
+      if (g.gate_note) b.title = g.gate_note;   // hover: where the gate comes from and whether its weights are public
       b.addEventListener("click", function () { selectGate(g.id); });
       seg.appendChild(b);
     });
