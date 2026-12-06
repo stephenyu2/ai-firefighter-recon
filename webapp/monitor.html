@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recon Replay &middot; Burn Monitor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="monitor.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="tb-left">
+    <h1>Burn Monitor <span class="dim">&middot; recon replay</span></h1>
+    <div class="flight-dd">
+      <button id="flight-btn" class="dd-btn" type="button" aria-expanded="false"><span id="flight-label">Flight</span><span class="caret">&#9662;</span></button>
+      <ul id="burn-list" class="dd-menu" hidden></ul>
+    </div>
+  </div>
+  <div class="tb-right">
+    <span class="seg-label">Decision model</span>
+    <div class="gate-seg" id="gate-seg" role="group" aria-label="Decision model"></div>
+  </div>
+</header>
+
+<main class="main">
+  <section class="col-main">
+    <div class="mon-viewer">
+      <canvas id="frame"></canvas>
+      <div class="mon-stamp" id="stamp-l"></div>
+      <button id="thermal-tg" class="viewer-tg" type="button" aria-pressed="true"><span class="tg-txt">Thermal</span><span class="tg-track"><span class="tg-knob"></span></span></button>
+    </div>
+
+    <div class="transport">
+      <button id="play" class="btn primary" type="button">Play</button>
+      <button id="back" class="btn" type="button">Back</button>
+      <button id="step" class="btn" type="button">Step</button>
+      <button id="reset" class="btn" type="button">Reset</button>
+      <input id="scrub" type="range" min="1" max="1" value="1" step="1" aria-label="Window scrubber">
+      <span class="spd">speed <input id="speed" type="range" min="250" max="2000" step="50" value="850"></span>
+      <span class="counter" id="counter">window 1 / 1</span>
+    </div>
+
+    <section class="panel cascade">
+      <div class="cascade-head">
+        <h2>Decision cascade</h2>
+        <div class="dc-ctrl">
+          <button id="dc-play" type="button" class="btn">&#9654; Play decision</button>
+          <button id="dc-back" type="button" class="btn">Back</button>
+          <button id="dc-step" type="button" class="btn">Step</button>
+          <button id="dc-reset" type="button" class="btn">Reset</button>
+        </div>
+      </div>
+      <div id="tools" class="cascade-grid"></div>
+      <div class="routing dbox" id="routing" hidden>
+        <div class="dbox-k">decision model <span class="mchip" id="dbox-model"></span></div>
+        <div class="xrow"><div class="xlbl">call</div><div class="choices" id="dbox-call"></div></div>
+        <div class="xrow"><div class="xlbl">next action</div><div class="choices" id="choices"></div></div>
+      </div>
+      <div class="routing dbox" id="deepbox" hidden>
+        <div class="dbox-k">deeper look <span class="mchip">Qwen</span></div>
+        <div id="deepbox-body"></div>
+      </div>
+    </section>
+
+  </section>
+
+  <aside class="col-side">
+    <div class="panel card status" id="status-card">
+      <div class="statusbig" id="statusbig"><span class="s ind">&mdash;</span></div>
+      <div class="probs" id="probs"></div>
+      <div class="kv" id="kv-hot-row"><span class="k">thermal hot area</span><span class="v" id="kv-hot">&mdash;</span></div>
+      <div class="kv" id="kv-max-row"><span class="k">hottest pixel</span><span class="v" id="kv-max">&mdash;</span></div>
+    </div>
+
+    <div class="panel card direction" id="direction-card">
+      <h2>Spread direction</h2>
+      <div class="dir">
+        <svg id="compass" width="76" height="76" viewBox="0 0 76 76" aria-hidden="true"></svg>
+        <div class="txt">
+          <div class="dname flat" id="dname">not measurable yet</div>
+          <div class="dsub" id="dreason"></div>
+          <div class="dsub last" id="dlast" hidden></div>
+        </div>
+      </div>
+      <div class="dirbar">
+        <div class="dirbar-row"><span>thermal history this flight</span><b id="dir-min">0.0 / 5 min</b></div>
+        <div class="dirbar-track"><span id="dir-fill" style="width:0%"></span></div>
+      </div>
+    </div>
+
+    <div class="panel card alerts" id="alerts-card">
+      <h2>Alerts</h2>
+      <div id="alerts"><div class="alerts-empty">No alerts yet.</div></div>
+    </div>
+
+    <div class="panel card report" id="report-card" hidden>
+      <h2>End-of-burn report</h2>
+      <div id="report-body"></div>
+    </div>
+  </aside>
+</main>
+
+<script src="monitor_data.js"></script>
+<script src="monitor.js"></script>
+</body>
+</html>

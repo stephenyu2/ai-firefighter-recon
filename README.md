@@ -122,15 +122,19 @@ weights, or GPU. From the repo root:
 
 ```bash
 python3 -m http.server --directory webapp 8000
-# then open http://localhost:8000
+# then open http://localhost:8000/monitor.html
 ```
 
-Pick a sequence on the left, then step through its decision with "Begin
-analysis" and "Next step": the d3 cascade either resolves the fire call itself
-or escalates to the Qwen writeup. Details in [`webapp/README.md`](webapp/README.md).
+The burn monitor replays the recorded Florida burn one flight at a time. For each
+8-frame window it shows the inputs, the decision model's call and next action, the
+0.80 confidence gate, and the final call. When the gate is not confident (or the
+thermal camera contradicts a no-fire call) the window escalates to the Qwen deeper
+look, which re-checks the frames and writes the brief; at the end of a flight the
+end-of-burn report fills in. Switch the decision model between groundhog-1 and
+bison at the top. The narration is in [`webapp/demo_script.md`](webapp/demo_script.md).
 
-A 90-second walkthrough is on YouTube: [demo video](https://www.youtube.com/watch?v=f_WylvfU87s).
-The narration it follows is in [`webapp/demo_script.md`](webapp/demo_script.md).
+The earlier per-sequence console, including the FL-H small-fire miss, is at
+[`webapp/index.html`](webapp/index.html).
 
 ### Reproduce the results on your own GPUs
 

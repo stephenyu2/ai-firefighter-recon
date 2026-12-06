@@ -1,39 +1,35 @@
-# AI Firefighter - 90-second demo script
+# AI Firefighter - burn monitor demo script
 
-Narration for the Milestone 4 demo screen capture. Spoken live while driving the
-replay console. Bold is the action on screen, plain text is what is said.
+Narration for driving the burn monitor replay console. Bold is the action on
+screen, plain text is what is said.
 
-Run the demo locally first:
+Run it locally first:
 
     python3 -m http.server --directory webapp 8000
-    # then open http://localhost:8000
+    # then open http://localhost:8000/monitor.html
 
 ---
 
-**[0:00 - open on the console]**
-"This is AI Firefighter. It converts a drone's wildfire feed into a structured recon brief for a CAL FIRE air attack supervisor."
+**[open on the console, pick a plot 2 flight]**
+"This is the burn monitor. It replays our pipeline's output window by window, the way it would run on a live drone feed. These are the real Florida drone frames. Plot 2 is a held-out plot the gate never trained on."
 
-**[0:12 - click the Sycan Marsh sequence in the left list]**
-"This is the Sycan Marsh burn. The viewer is showing the actual drone frame, and I'll overlay the thermal hot area." **[toggle Thermal hot area on]**
+**[toggle the thermal overlay on, then off]**
+"Thermal is the truth layer. Each window is 8 RGB frames plus the thermal readings, the hot area and the hottest pixel."
 
-**[0:24 - gesture at the readings, then click Begin analysis]**
-"Each frame gets three independent readings: the DINOv2 detector, CLIP, and the 80-degree thermal measurement. Let me walk through how it decides."
+**[press Play decision on a confident window]**
+"The decision model outputs a call and a next action. The gate checks three things: confidence at least 80 percent, the call is not 'unclear', and it does not contradict the thermal camera. All pass, so we take the fast path and the model's call is final. No second model, no extra compute."
 
-**[0:34 - click Next step to d3, then to the gate]**
-"First, d3 reads every frame and makes the initial call. Here its confidence lands at about 75 percent, below our 80 percent threshold, so it escalates for a second look."
+**[scrub to an escalated window; the Qwen node lights up]**
+"Here the top probability is under 80 percent, so the gate escalates. Qwen re-inspects each frame with its own tool calls, decide per frame then finish, and writes the brief. When its text contradicts the measurements, the measurements win, that is the correction line."
 
-**[0:50 - click Next step to the Qwen node; the tool calls stream in]**
-"This is the tool-calling step. Qwen selects specific frames and invokes a 'decide' tool, asking about smoke, flames, and where the fire sits in the frame, then calls 'finish.' These are real tool calls, routed through liteLLM, our model harness, and they feed the written brief."
+**[scrub to the last window of the flight; the report fills in]**
+"At the end of a flight the right column becomes the end-of-burn report: timeline, spread, limitations, written by Qwen under a strict schema and checked by code."
 
-**[1:08 - step to the Final brief; the brief fills in on the right]**
-"And here's the brief: fire confirmed, with its extent, its position in the frame, and the stated limitations."
-
-**[1:16 - click a clear active-burn sequence (one without the escalated tag)]**
-"Now compare a clear burn. d3 is confident on its own, so it bypasses the second model entirely. That's the fast path."
-
-**[1:26 - hold on the screen]**
-"The priority is latency. We take the fast path when the detector is confident and escalate only when it isn't, so the supervisor gets an accurate picture without spending compute we don't need."
+**[flip the decision model from groundhog-1 to bison]**
+"Same pipeline, different gate. groundhog-1 decides most windows itself; bison hedges and sends far more to the deeper look. Same accuracy on the burn, but slower. That is the speed and cost knob."
 
 ---
 
-Public demo video: https://www.youtube.com/watch?v=f_WylvfU87s
+Headline numbers: groundhog-1 called every burn window with ground truth right
+(123 of 123) and every held-out plot 2 window (76 of 76), deciding 155 windows
+itself and sending 15 to the deeper look; the whole burn runs in about 32 minutes.
