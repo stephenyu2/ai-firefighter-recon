@@ -33,7 +33,7 @@ PHASE_LABEL = {"preburn": "pre-burn", "duringburn": "during burn", "postburn": "
 # One toggle option per gate. Both runs below have the full workflow (direction, alerts, reports). d3 and untouched
 # groundhog only have gate-alone calls (no direction/reports), so they are not offered here.
 RUNS = [
-    {"id": "groundhog_ft", "dir": "burn-groundhog_ft_tiles-tiles16", "label": "groundhog-1",
+    {"id": "groundhog_ft", "dir": "burn-groundhog_ft_tiles-tiles16", "label": "groundhog-1 fine-tuned",
      "gate_note": "Our best gate (123/123 burn windows). Fine-tuned weights are not released.", "deployable": False},
     {"id": "bison", "dir": "burn-bison-tiles16", "label": "bison",
      "gate_note": "Base Labs hosted model, called via API. Not self-hostable.", "deployable": False},

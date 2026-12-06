@@ -1,5 +1,36 @@
 # Recon Replay console
 
+Two static pages, both replays of saved pipeline output with no server or GPU:
+
+- `monitor.html`, the **burn monitor** (the final demo): the whole Florida burn window by window.
+- `index.html`, the **sequence console**: the 20 test sequences through the d3 cascade, one decision step at a time.
+
+## Burn monitor (`monitor.html`)
+
+    python3 -m http.server --directory webapp 8000
+    # then open http://localhost:8000/monitor.html
+
+Pick a flight from the menu at the top left and step through its 8-frame windows. Each window shows the drone frame
+with the thermal overlay (pixels at or above 80 C), the decision model's call and `next_action`, the 0.80 confidence
+gate, any escalation to the Qwen3.8-27B deeper look with its tool calls, the spread direction, alerts, and at the end
+of each flight the end-of-burn report.
+
+The toggle at the top right switches between the two gates that have full-workflow runs (hover a button for its note):
+
+- **groundhog-1 fine-tuned** (default): every labeled burn window right (123 of 123), 15 of 170 windows sent to the
+  deeper look. This is an experiment; its weights are not released. The container stack uses untouched models (d3 by
+  default, see `docs/containers.md`).
+- **bison**: also 123 of 123, but it sends 83 windows to the deeper look, so the burn takes longer.
+
+`export_monitor.py` builds `monitor_data.js` from the committed runs in `experiments/burn-monitor/results/monitor/`
+and copies one frame per window from `examples/burn-windows/hanna-hammock/` into `frames/monitor/`:
+
+    python3 webapp/export_monitor.py
+
+The narration for a live demo is in `demo_script.md`.
+
+## Sequence console (`index.html`)
+
 Static front end for the AI Firefighter demo. The offline pipeline (DINOv2
 detector, CLIP, thermal tools, the d3 decision cascade, Qwen3.8-27B) runs on drone frames and
 saves its output; this page only reads that saved output and replays it. There
@@ -7,7 +38,7 @@ is no live GPU server, so the demo cannot break mid-run. It is a replay of real
 pipeline output, which matches the "in-flight feed to brief" pitch without
 pretending to run inference on stage.
 
-## Run it
+### Run it
 
 No build step and no server needed. Open `index.html` in a browser, or serve the
 folder:
@@ -17,7 +48,7 @@ folder:
 
 Deploys as-is to Netlify (publish directory `webapp/`).
 
-## Where the data comes from
+### Where the data comes from
 
 The page reads `window.DEMO`, loaded from `data.js`. Two generators write that
 file in the same shape:
@@ -55,7 +86,7 @@ pulled from `experiments/decision-cascade/results/runs_v3.jsonl.gz` (label
 sequences that fall under d3's 0.80 confidence bar reach Qwen, so only those
 carry tool calls. They feed the written brief.
 
-## What the page shows per sequence
+### What the page shows per sequence
 
 1. **Decision pipeline (step through it).** Press "Begin analysis", then "Next
    step", to walk the real routing one node at a time. The same five nodes show
@@ -84,7 +115,7 @@ is too short and the hot-area center shift stays inside the camera-stability
 margin, so the pipeline returns "indeterminate"; it is left out of the demo
 rather than shown as a permanent "indeterminate".
 
-## The contract (what `data.js` holds)
+### The contract (what `data.js` holds)
 
 Per sequence:
 
@@ -114,7 +145,7 @@ Per sequence:
                          trend, trend_basis, overall_confidence,
                          limitations[], observations[], inferences[], summary }
 
-## Display approximations (not measurements)
+### Display approximations (not measurements)
 
 A few on-screen elements are drawn for the demo and are not pipeline outputs:
 
@@ -125,7 +156,7 @@ A few on-screen elements are drawn for the demo and are not pipeline outputs:
   `export_demo.py` places the blob from the brief's `location_in_frame` word.
   The blob size is real (from the measured hot-area share).
 
-## Faithful to the cascade
+### Faithful to the cascade
 
 The fast path does not run the LLM, so a d3-decided sequence shows only d3's
 call, confidence and timing, no brief. Only escalated sequences, where Qwen 3.8
