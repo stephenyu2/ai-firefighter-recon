@@ -132,8 +132,8 @@ The burn monitor replays the recorded Florida burn one flight at a time. For eac
 0.80 confidence gate, and the final call. When the gate is not confident (or the
 thermal camera contradicts a no-fire call) the window escalates to the Qwen deeper
 look, which re-checks the frames and writes the brief; at the end of a flight the
-end-of-burn report fills in. Switch the decision model between groundhog-1 and
-bison at the top. The narration is in [`webapp/demo_script.md`](webapp/demo_script.md).
+end-of-burn report fills in. Switch the decision model between groundhog-1
+fine-tuned and bison at the top. The narration is in [`webapp/demo_script.md`](webapp/demo_script.md).
 
 The earlier per-sequence console, including the FL-H small-fire miss, is at
 [`webapp/index.html`](webapp/index.html).
