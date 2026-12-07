@@ -12,35 +12,36 @@ During an active wildfire, an air attack supervisor reconstructs the fire's stat
 
 ## What it does
 
-- **Input:** UAV video and thermal imagery, processed frame-by-frame as if it were a live feed.
+- **Input:** UAV video and optional thermal imagery, processed frame-by-frame as if it were a live feed.
 - **Output:** a structured reconnaissance brief containing
-  - fire and smoke presence and extent (from a fine-tuned detector),
-  - relative spread direction and trend (from a deterministic thermal mask-tracker, written up in the brief),
-  - a confidence flag.
+  - fire and smoke presence and extent (from a fine-tuned detector)
+  - relative spread direction and trend (from a deterministic thermal mask-tracker, written up in the brief)
+  - a confidence flag
 
 The system is decision-support, not autonomous dispatch: a human stays in the loop for any action taken on the brief.
 
 ## Approach
 
-- **Detection:** fine-tune DINOv2-B with LoRA for fire/smoke on FLAME 3 RGB, with the decision threshold tuned for recall and a CLIP ViT-L/14 zero-shot second opinion.
-- **Spread direction and trend:** a deterministic thermal mask-tracker measures fire movement across frames; an open vision-language model (Qwen3.8-27B) writes the brief, and a measurement rule checks its claims against the tracker.
-- Frame handling and the baseline use OpenCV.
+- **Detection:** fine-tune DINOv2-B with LoRA for fire/smoke on RGB frames, with CLIP as a zero-shot second opinion and calibrated thermal imagery when available.
+- **Spread direction and trend:** track changes in the thermal hot area size and its center across frames, correcting for camera motion. When the evidence is insufficient, report "indeterminate".
+- Frame handling uses OpenCV. A vision LLM (Qwen) checks selected frames and writes the brief; policy checks remove unsupported claims.
 
 ## Data
 
-- **Primary:** FLAME 3 (radiometric thermal UAV imagery with georeferenced fire-progression data).
-- **Cross-validation:** Boreal Forest Fire dataset (UAV imagery from independent controlled burns), used to test generalization across terrain and camera conditions.
-- No training set is hand-labeled by the team. Both datasets are public research imagery of vegetation fires with no personal data.
+- **Training and initial evaluation:** FLAME 3 CV subset from the Sycan Marsh prescribed burn in Oregon (738 RGB/thermal frame sets).
+- **Independent-burn evaluation:** FLAME 3 NADIR imagery from the Hanna Hammock prescribed burn in Florida (1,353 frames). This burn was not used to train the detector.
+- **Future generalization:** Boreal Forest Fire dataset (UAV imagery from independent controlled burns), planned to test performance across other terrain and camera conditions.
+- No training set is hand-labeled by the team. These are public research images of vegetation fires with no personal data.
 
 FLAME 3 requires citation per its dataset terms (see Acknowledgements). The Boreal Forest Fire dataset is open access.
 
 ## Evaluation
 
-- **Detection:** recall (primary, given the cost of a missed fire), plus precision and F1 on held-out FLAME 3 and Boreal splits.
-- **Spread direction/trend:** agreement with ground truth (accuracy and Cohen's kappa) versus the deterministic baseline.
+- **Detection:** recall (primary, given the cost of a missed fire), plus precision and F1 on held-out splits.
+- **Spread direction/trend:** assess whether thermal-derived, frame-relative direction and trend are supported by the imagery.
 - **Product goal:** the brief should be readable and actionable in well under the time it takes to review the raw clip.
 
-## Recon gateway (Milestone 2)
+## Recon gateway
 
 The pipeline that produces the brief lives in `src/recon_gateway/`. For a sequence of frames, the gateway:
 
@@ -49,7 +50,7 @@ The pipeline that produces the brief lives in `src/recon_gateway/`. For a sequen
 3. has a vision LLM check a few frames and write the brief as schema-checked JSON;
 4. checks the brief against the measurements, so unsupported claims become "indeterminate".
 
-Every model call goes through one LiteLLM gateway. How it works: [`docs/gateway.md`](docs/gateway.md).
+In the gateway trials, model calls went through one LiteLLM proxy.. How it works: [`docs/gateway.md`](docs/gateway.md).
 Example output: [`examples/briefs/`](examples/briefs/).
 
 Results so far:
@@ -65,20 +66,16 @@ Results so far:
 A one-page overview of the project's stages, with an architecture diagram and what each stage bought:
 [`docs/project-stages.pdf`](docs/project-stages.pdf).
 
-Main findings so far:
+Main findings:
 
-- **Thermal:** with thermal data, every Qwen3.8 build gets fire status right on every thermal brief.
-- **Small RGB-only fires** are the open problem. The detectors and every LLM's own call miss most of them. The
-  measurement rule on guided BF16 image checks caught 4 of 7 with no false alarms, but it needs more no-fire RGB footage
-  before it can override the writeup.
-- **Speed:** a whole burn takes seconds of GPU time, and uploads dominate end-to-end time.
-- **Decision cascade:** d3 deciding first and handing low-confidence windows to Qwen3.8 ties the best method on the test
-  sequences (17 of 20) and called every labeled window of the Florida burn correctly, at 2.2 s per image. Its remaining
-  misses are small RGB-only fires that d3 calls "no fire" with high confidence.
-- **Burn monitor (final):** the default gate is untouched d3 shown full 1280 x 1024 frames: 18 of 20 test sequences
+- **Thermal:** in the gateway trials, every Qwen3.8 build got fire status right on all 24 briefs with thermal data. Thermal measurements also support frame-relative spread tracking when camera motion is reliable.
+- **Small RGB-only fires** remain the main failure. Sharper images or tiled views help the decision models see them, but FL-H and FL-I are still missed by the final monitor workflow. Qwen's deeper look at smaller frames does not recover them.
+- **Speed:** detector GPU time is small relative to image upload time. In the burn-monitor trials, escalation to the deeper Qwen pass adds substantial time; the fine-tuned groundhog workflow took 32 minutes for the recorded Florida burn.
+- **Decision cascade:** the earlier d3-to-Qwen cascade got 17 of 20 test sequences right. At higher image resolution, untouched d3 improved to 18 of 20 and got 118 of 123 labeled burn windows right as a gate alone.
+- **Burn monitor:** the default gate is untouched d3 shown full 1280 x 1024 frames: 18 of 20 test sequences
   and 118 of 123 burn windows on the gate alone, up from 15 of 20 at 640 x 512. The image view did most of the work:
   the gate models squeeze every image into a fixed token budget, so small fires only show up when the gate gets
-  sharper frames (d3) or each quarter frame as its own image (groundhog-1 and bison). As an experiment I also
+  sharper frames (d3) or each quarter frame as its own image (groundhog-1 and bison). As an experiment we also
   fine-tuned groundhog-1 (4B active parameters, one GPU) on our windows; it matched d3 at 1280 on held-out data and
   called every labeled burn window right (123 of 123) in the full workflow. Those fine-tuned weights are not released;
   the runbook retrains them on your own GPUs. Details and limits:
@@ -90,19 +87,21 @@ Main findings so far:
 ```
 .
 ├── .github/workflows/ci.yml   # continuous integration (pytest)
-├── src/recon_gateway/         # the gateway: tools, agent loop, brief schema, policy checks, CLI
+├── src/recon_gateway/         # gateway, burn monitor, brief schema, policy checks, CLI
 ├── gateway/                   # LiteLLM proxy config, request logging, route checks
-├── serving/                   # model servers (fire classifier, Kai, Clef, d3, groundhog) and vLLM settings
-├── deploy/                    # hosted deployment and training-job configs (see deploy/README.md)
-├── models/fire-detector/      # the fire detector the container stack serves (trained on a laptop CPU, 2.3 MB)
-├── training/                  # detector fine-tuning, the precision study, groundhog-1 and d3 gate fine-tunes
-├── experiments/               # baselines, full-burn benchmark, gateway model trials (scripts, results, reports)
-├── examples/briefs/           # sample briefs
-├── examples/burn-windows/     # first drone frame and thermal overlay of every window of both burns
-├── docs/                      # design notes
+├── serving/                   # model servers (classifier, decision models) and vLLM settings
+├── deploy/                    # hosted deployment and training-job configs
+├── docker/                    # container images for the app, models, gateway, and console
+├── compose.yaml               # local container stack
+├── models/fire-detector/      # committed detector adapter, head, and serving config
+├── training/                  # detector and decision-model fine-tuning, precision study
+├── experiments/               # baselines, full-burn tests, gateway trials, burn monitor
+├── examples/briefs/           # sample gateway-generated briefs
+├── examples/burn-windows/     # frames and thermal overlays from both burns
+├── docs/                      # gateway, container, and reproduction runbooks
 ├── webapp/                    # replay console demo
-├── scripts/                   # helper scripts
-├── tests/                     # smoke test and offline gateway tests
+├── scripts/runbook/           # numbered setup, training, serving, and evaluation scripts
+├── tests/                     # offline gateway and monitor tests
 ├── requirements.txt
 ├── README.md
 ├── CONTRIBUTING.md
@@ -110,7 +109,7 @@ Main findings so far:
 └── LICENSE
 ```
 
-## Getting started
+## Quick start
 
 ```bash
 git clone https://github.com/stephenyu2/ai-firefighter-recon
@@ -140,7 +139,7 @@ The earlier per-sequence console, including the FL-H small-fire miss, is at
 
 ### Reproduce the results on your own GPUs
 
-[`docs/runbook.md`](docs/runbook.md) rebuilds everything from public data and public base models on one GPU node
+[`docs/runbook.md`](docs/runbook.md) rebuilds everything from public data and public base models on one multi-GPU node
 from any provider (8 x H100 80 GB or 4 x B200): data preparation, training the fire detector and the groundhog-1
 gate, serving every model behind the gateway, the evaluation, and publishing your weights to Hugging Face. The
 numbered scripts are in [`scripts/runbook/`](scripts/runbook/).
@@ -159,7 +158,7 @@ bash scripts/docker/3_check.sh         # end-to-end smoke tests
 `MODE=ci` runs the same stack with a CPU stub in place of the models, which is what CI does. Details, memory notes and
 options are in [`docs/containers.md`](docs/containers.md).
 
-### Run the full pipeline
+### Generate a brief with running model servers
 
 The rest of this section needs the model servers. To run the Python side:
 
@@ -191,9 +190,9 @@ points.
 
 | Member | Area |
 | --- | --- |
-| Caroline O'Sullivan | Data (FLAME 3 + Boreal acquisition, preprocessing, splits); Documentation / repository |
+| Caroline O'Sullivan | Data (dataset acquisition, preprocessing, splits); Documentation / repository |
 | Spencer Theissen-Vang | Modeling (backbone selection and comparison, fine-tuning, recall-tuned thresholding) |
-| Stephen Yu | Tier 2 spread-direction mask-tracking baseline; the replay console and burn monitor front end |
+| Stephen Yu | Spread / direction mask-tracking baseline; replay console and burn monitor front end |
 | Joe Lucas | Evaluation (metrics, test set, trend scoring); Application (assembling the brief; demo) |
 
 ## License
